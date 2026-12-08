@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="恐龍人生 50" />
+  <title>恐龍人生 50 · Dino-Gotchi World</title>
+  <style>
+    :root {
+      --bg-outer: #E7F0EA;
+      --shell-bg: linear-gradient(180deg, #FFFDF7 0%, #F3FAF5 100%);
+      --shell-border: #DDD4C1;
+      --bar-bg: rgba(255, 253, 247, 0.95);
+      --bar-border: #E5DCC8;
+      --card-bg: #FFFFFF;
+      --card-border: #E5DCC6;
+      --card-shadow: #EFE7D4;
+      --card-done-bg: #EDFAF2;
+      --card-done-border: #6FCF9E;
+      --text-main: #24352B;
+      --text-muted: #687A6E;
+      --pill-bg: #F4EDE0;
+      --pill-border: #DED2BC;
+      --pill-text: #44574A;
+      --input-bg: #FAF7F0;
+      --accent: #45A675;
+      --accent-dark: #2F855A;
+      --bezel-bg: linear-gradient(180deg, #F5EBDA 0%, #EADBC0 100%);
+      --bezel-border: #D5C3A3;
+      --screen-bg: linear-gradient(180deg, #7CCBFF 0%, #CBEFFF 58%, #B2E39A 58%, #8FCC72 100%);
+      --screen-border: #C2B092;
+      --modal-bg: #FFFDF7;
+    }
+
+    body.theme-night {
+      --bg-outer: #0B1426;
+      --shell-bg: linear-gradient(180deg, #0D1A34 0%, #14274D 45%, #0F1F3D 100%);
+      --shell-border: rgba(138, 198, 255, 0.18);
+      --bar-bg: rgba(12, 24, 48, 0.95);
+      --bar-border: #264070;
+      --card-bg: rgba(22, 39, 74, 0.9);
+      --card-border: rgba(130, 178, 232, 0.28);
+      --card-shadow: rgba(6, 12, 26, 0.5);
+      --card-done-bg: rgba(20, 68, 60, 0.9);
+      --card-done-border: #5CE1A8;
+      --text-main: #EBF4FF;
+      --text-muted: #93B3E0;
+      --pill-bg: #1A2F58;
+      --pill-border: #3D609C;
+      --pill-text: #DCEBFF;
+      --input-bg: #0E1C38;
+      --accent: #5CE1A8;
+      --accent-dark: #38B884;
+      --bezel-bg: linear-gradient(180deg, #243C6E 0%, #192C52 100%);
+      --bezel-border: #4A6BA8;
+      --screen-bg: linear-gradient(180deg, #071026 0%, #12264F 54%, #1A3A63 62%, #182C4C 62%, #101E36 100%);
+      --screen-border: #3C5A91;
+      --modal-bg: #132447;
+    }
+
+    body.retro-90s {
+      --bg-outer: #98A386;
+      --shell-bg: #D6DEC6;
+      --shell-border: #5C664A;
+      --bar-bg: #CBD4B7;
+      --bar-border: #4A543B;
+      --card-bg: #C4CEAE;
+      --card-border: #243020;
+      --card-shadow: #243020;
+      --card-done-bg: #B0BD95;
+      --card-done-border: #1A2418;
+      --text-main: #1A2418;
+      --text-muted: #3A4935;
+      --pill-bg: #B5C09B;
+      --pill-border: #243020;
+      --pill-text: #1A2418;
+      --input-bg: #D5DEC0;
+      --accent: #243020;
+      --accent-dark: #1A2418;
+      --bezel-bg: #4B6FA8;
+      --bezel-border: #1E3254;
+      --screen-bg: #B9C7A3;
+      --screen-border: #202B1D;
+      --modal-bg: #D2DAC0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg-outer); color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+      overscroll-behavior-y: none;
+    }
+
+    .phone-shell {
+      max-width: 430px; min-height: 100dvh; margin: 0 auto;
+      background: var(--shell-bg);
+      border-left: 1px solid var(--shell-border);
+      border-right: 1px solid var(--shell-border);
+      display: flex; flex-direction: column; position: relative;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+    }
+
+    /* Header */
+    .top-bar {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bar-bg); border-bottom: 2px solid var(--bar-border);
+      padding: 8px 12px; display: flex; flex-direction: column; gap: 6px;
+      backdrop-filter: blur(10px);
+    }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: var(--pill-bg); border: 1.5px solid var(--pill-border);
+      color: var(--pill-text); border-radius: 999px;
+      padding: 4px 8px; font-size: 11px; font-weight: 800;
+      cursor: pointer; user-select: none;
+    }
+    .pill:active { transform: translateY(1px); }
+    .dev-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 10px; }
+    .dev-btn {
+      background: var(--pill-bg); border: 1px dashed var(--pill-border);
+      color: var(--text-muted); border-radius: 8px; padding: 2px 6px;
+      font-size: 10px; font-weight: 800; cursor: pointer;
+    }
+
+    .main-area { flex: 1; padding: 12px 14px calc(86px + env(safe-area-inset-bottom, 0px)); }
+    .section { display: none; flex-direction: column; gap: 12px; }
+    .section.active { display: flex; }
+
+    .card {
+      background: var(--card-bg); border: 2px solid var(--card-border);
+      border-radius: 18px; padding: 12px;
+      box-shadow: 0 3px 0 var(--card-shadow);
+    }
+    .card.done { background: var(--card-done-bg); border-color: var(--card-done-border); }
+    body.retro-90s .card { border-radius: 6px; box-shadow: 3px 3px 0 var(--card-shadow); }
+
+    /* Tamagotchi Console */
+    .tama-bezel {
+      background: var(--bezel-bg); border: 3px solid var(--bezel-border);
+      border-radius: 26px; padding: 11px;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.16);
+    }
+    body.retro-90s .tama-bezel { border-radius: 18px; }
+    .tama-screen {
+      position: relative; border-radius: 18px; border: 3px solid var(--screen-border);
+      background: var(--screen-bg); min-height: 282px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between; padding: 10px;
+    }
+    body.retro-90s .tama-screen {
+      border-radius: 6px;
+      background-image:
+        linear-gradient(rgba(26,36,24,0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26,36,24,0.09) 1px, transparent 1px);
+      background-size: 4px 4px;
+    }
+
+    .scenery-layer { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+
+    /* Pure Pixel-Art Gen 1 Icon Bars */
+    .gen1-bar { display: none; justify-content: space-around; align-items: center; padding: 3px 0; z-index: 10; }
+    .gen1-bar.top { border-bottom: 1.5px solid rgba(26,36,24,0.25); }
+    .gen1-bar.bot { border-top: 1.5px solid rgba(26,36,24,0.25); }
+    body.retro-90s .gen1-bar { display: flex; }
+    body.retro-90s .color-only { display: none !important; }
+
+    .speech-bubble {
+      position: relative; z-index: 10; align-self: center; max-width: 96%;
+      background: rgba(255,255,255,0.94); color: #1C2B22;
+      border: 2px solid #7FA994; border-radius: 14px;
+      padding: 6px 12px; font-size: 12px; font-weight: 700; line-height: 1.35;
+      text-align: center; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    body.retro-90s .speech-bubble {
+      background: #C7D3B3; color: #1A2418; border: 2px solid #1A2418; border-radius: 4px;
+      font-size: 11px; box-shadow: none;
+    }
+
+    .stage-center {
+      position: relative; z-index: 8; display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-end; min-height: 150px;
+    }
+    .dino-btn { background: none; border: none; padding: 0; cursor: pointer; position: relative; }
+    .dino-wrap { width: 154px; height: 138px; display: flex; align-items: center; justify-content: center; }
+
+    @keyframes breathe { 0%,100% { transform: translateY(0) scale(1,1); } 50% { transform: translateY(-4px) scale(0.98,1.03); } }
+    @keyframes eggWobble { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+    @keyframes blink { 0%,92%,100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+    @keyframes levitate { 0%,100% { transform: translateY(-8px); } 50% { transform: translateY(-18px); } }
+    @keyframes bounceHappy {
+      0%,100% { transform: translateY(0); }
+      30% { transform: translateY(-18px) scale(0.95,1.06); }
+      60% { transform: translateY(0) scale(1.05,0.95); }
+    }
+    @keyframes gulp { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg) translateY(-3px); } }
+    @keyframes shootBall {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      50% { transform: translate(34px, -42px) scale(0.9); opacity: 1; }
+      100% { transform: translate(58px, -14px) scale(0.85); opacity: 0; }
+    }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(6px) scale(0.7); }
+      25% { opacity: 1; transform: translateY(-6px) scale(1.05); }
+      100% { opacity: 0; transform: translateY(-44px) scale(0.9); }
+    }
+    @keyframes zzzFloat {
+      0% { opacity: 0; transform: translate(0,0); }
+      30% { opacity: 0.9; }
+      100% { opacity: 0; transform: translate(12px,-26px); }
+    }
+    @keyframes boxShake { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+
+    .anim-breathe { animation: breathe 2.6s ease-in-out infinite; }
+    .anim-wobble { animation: eggWobble 2.2s ease-in-out infinite; }
+    .anim-levitate { animation: levitate 2s ease-in-out infinite; }
+    .anim-happy { animation: bounceHappy 0.7s ease-in-out 2; }
+    .anim-gulp { animation: gulp 0.55s ease-in-out 5; }
+    .dino-eye { transform-box: fill-box; transform-origin: center; animation: blink 4.2s infinite; }
+    .zzz-fx { animation: zzzFloat 2.3s ease-in-out infinite; }
+    .float-fx { position: absolute; font-size: 18px; pointer-events: none; animation: floatUp 1.4s ease-out forwards; }
+    .ball-fx { position: absolute; left: 55%; top: 45%; font-size: 18px; pointer-events: none; animation: shootBall 0.9s ease-in-out 3; }
+
+    .habitat-buildings { position: absolute; left: 8px; bottom: 34%; z-index: 5; display: flex; align-items: flex-end; gap: 4px; pointer-events: none; font-size: 20px; }
+
+    /* Buttons & Inputs */
+    .btn {
+      border: 1.5px solid var(--pill-border); background: var(--pill-bg); color: var(--pill-text);
+      border-radius: 12px; padding: 7px 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .btn:active { transform: translateY(1.5px); }
+    .btn-primary { background: var(--accent); border-color: var(--accent-dark); color: #FFFFFF; }
+    body.theme-night:not(.retro-90s) .btn-primary { color: #0B1F33; }
+    .icon-sm {
+      width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--pill-border);
+      background: var(--pill-bg); color: var(--text-muted); font-size: 11px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+
+    .pbar { width: 100%; height: 9px; background: rgba(0,0,0,0.1); border-radius: 99px; overflow: hidden; }
+    .pbar-fill { height: 100%; background: linear-gradient(90deg, #56B8F5, #45A675); border-radius: 99px; transition: width 0.3s; }
+
+    .habit-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .habit-left { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; background: none; border: none; text-align: left; color: inherit; cursor: pointer; padding: 0; }
+    .habit-icon { width: 36px; height: 36px; border-radius: 12px; background: var(--pill-bg); border: 1.5px solid var(--pill-border); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .habit-title { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .habit-sub { font-size: 11px; color: var(--text-muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .text-input {
+      width: 100%; margin-top: 8px; padding: 7px 10px; border-radius: 10px;
+      border: 1.5px solid var(--pill-border); background: var(--input-bg); color: var(--text-main);
+      font-size: 12px; outline: none;
+    }
+
+    /* Emoji Picker */
+    .emoji-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin: 6px 0 10px; }
+    .emoji-opt {
+      height: 36px; border-radius: 10px; border: 1.5px solid var(--pill-border);
+      background: var(--pill-bg); font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .emoji-opt.sel { border-color: var(--accent); background: rgba(69,166,117,0.2); transform: scale(1.06); }
+
+    /* Map */
+    .zone-banner { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 10px; background: var(--pill-bg); color: var(--pill-text); margin: 6px 0 4px; display: inline-block; }
+    .map-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 6px; }
+    .tile {
+      position: relative; height: 50px; border-radius: 14px; border: 2px solid var(--pill-border);
+      background: var(--pill-bg); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; color: var(--text-muted); cursor: pointer;
+    }
+    .tile.passed { background: #DFF5E8; border-color: #6FCF9E; color: #1E6340; }
+    body.theme-night:not(.retro-90s) .tile.passed { background: #16473B; border-color: #5CE1A8; color: #8AF0C8; }
+    .tile.current { border-color: #F59E0B; box-shadow: 0 0 0 3px rgba(245,158,11,0.35); transform: scale(1.04); z-index: 2; }
+    .tile.chest { background: #FFF2C6; border-color: #EAB308; color: #854D0E; }
+    body.theme-night:not(.retro-90s) .tile.chest { background: #4A3B14; border-color: #FACC15; color: #FEF08A; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 430px; background: var(--bar-bg);
+      border-top: 2px solid var(--bar-border); backdrop-filter: blur(10px);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+    }
+    .nav-btn {
+      background: none; border: none; border-radius: 14px; padding: 6px 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      color: var(--text-muted); font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .nav-btn.active { background: var(--pill-bg); color: var(--accent-dark); }
+    body.theme-night:not(.retro-90s) .nav-btn.active { color: #7EE8C0; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.58);
+      display: none; align-items: center; justify-content: center; padding: 14px; backdrop-filter: blur(3px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 396px; max-height: 84dvh; overflow-y: auto;
+      background: var(--modal-bg); border: 2px solid var(--pill-border);
+      border-radius: 24px; padding: 16px; color: var(--text-main);
+    }
+    .silhouette svg { filter: brightness(0) opacity(0.28); }
+
+    .postcard {
+      border-radius: 16px; border: 3px solid #E5D9C3; background: #FFFDF7; color: #2C3A31;
+      padding: 12px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+      position: relative;
+    }
+    .postcard-airmail {
+      border: 4px solid transparent;
+      background: linear-gradient(#FFFDF7, #FFFDF7) padding-box,
+                  repeating-linear-gradient(135deg, #E06D53 0 10px, #FFFDF7 10px 18px, #5B8FD9 18px 28px, #FFFDF7 28px 36px) border-box;
+    }
+    .postcard-art {
+      height: 156px; border-radius: 10px; overflow: hidden; margin-bottom: 10px;
+      position: relative; border: 1.5px solid #E5D9C3; background: #F7F2E7;
+    }
+
+    /* Transparent Glass Display Cabinet */
+    .glass-cabinet {
+      position: relative;
+      border-radius: 18px;
+      border: 2.5px solid rgba(180, 215, 240, 0.75);
+      background: linear-gradient(145deg, rgba(255,255,255,0.42) 0%, rgba(215,238,255,0.22) 55%, rgba(255,255,255,0.34) 100%);
+      box-shadow: inset 0 0 22px rgba(255,255,255,0.45), 0 6px 18px rgba(0,0,0,0.1);
+      padding: 12px 10px 8px;
+      overflow: hidden;
+    }
+    .glass-cabinet::before {
+      content: "";
+      position: absolute; top: -20%; left: -30%; width: 55%; height: 150%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+      transform: rotate(18deg); pointer-events: none;
+    }
+    .glass-shelf-row {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+      padding: 8px 4px 10px;
+      border-bottom: 5px solid rgba(185, 220, 245, 0.72);
+      box-shadow: 0 5px 8px -5px rgba(30, 60, 90, 0.25);
+      margin-bottom: 8px;
+    }
+    .glass-shelf-row:last-child { margin-bottom: 0; }
+    .shelf-item {
+      background: rgba(255,255,255,0.52);
+      border: 1px solid rgba(255,255,255,0.75);
+      border-radius: 12px; padding: 8px 6px; text-align: center;
+      cursor: pointer; backdrop-filter: blur(4px);
+    }
+    body.theme-night:not(.retro-90s) .shelf-item {
+      background: rgba(255,255,255,0.1); border-color: rgba(180,220,255,0.28);
+    }
+
+    .toast {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      z-index: 80; background: #223228; color: #FFFDF7;
+      padding: 9px 16px; border-radius: 14px; font-size: 12px; font-weight: 800;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25); display: none; max-width: 340px; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-shell">
+    <!-- Top Status Bar -->
+    <header class="top-bar">
+      <div class="top-row">
+        <button class="pill" onclick="openStageModal()">🎂 <span id="hdr-age">1 歲</span> · <span id="hdr-stage">斑點恐龍蛋</span></button>
+        <div style="display:flex;gap:3px;align-items:center;">
+          <span class="pill">🍖 <span id="hdr-meat">45</span></span>
+          <button class="pill" id="btn-pajama" onclick="togglePajama()" title="睡衣模式 / Pajamas">😴</button>
+          <button class="pill" id="btn-scene" onclick="cycleScene()" title="切換景點 / Scene">🌍</button>
+          <button class="pill" id="btn-time" onclick="cycleTimeMode()">☀️</button>
+          <button class="pill" id="btn-lang" onclick="toggleLang()">EN</button>
+          <button class="pill" id="btn-retro" onclick="toggleRetro()">90s</button>
+        </div>
+      </div>
+      <div class="dev-row">
+        <span style="color:var(--text-muted);font-weight:700;">Day <b id="hdr-day">1</b>/50 · <span id="hdr-scene-name">CK 小鎮</span></span>
+        <div style="display:flex;gap:4px;">
+          <button class="dev-btn" onclick="devAdvance(1)">Day +1</button>
+          <button class="dev-btn" onclick="devAdvance(5)">Day +5</button>
+          <button class="dev-btn" onclick="openStageModal()">圖鑑</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-area">
+      <!-- ==================== TAB 1: 主畫面棲息地 ==================== -->
+      <section id="tab-habitat" class="section active">
+        <div class="tama-bezel">
+          <div class="tama-screen">
+            <div id="gen1-top" class="gen1-bar top"></div>
+            <div id="scenery-layer" class="scenery-layer"></div>
+            <div id="habitat-buildings" class="habitat-buildings color-only"></div>
+
+            <div class="color-only" style="display:flex;justify-content:space-between;z-index:10;">
+              <span class="pill" id="stage-pill">🥚 1–3歲｜斑點恐龍蛋</span>
+              <span class="pill" id="scene-pill" onclick="cycleScene()">🌍 CK 小鎮</span>
+            </div>
+
+            <button id="speech-bubble" class="speech-bubble" onclick="nextSpeech()">
+              嗨！今天也一起完成 Project 50 吧！
+            </button>
+
+            <div class="stage-center">
+              <div id="fx-layer" style="position:absolute;inset:0;pointer-events:none;z-index:12;"></div>
+              <button class="dino-btn" onclick="tapDino()">
+                <div id="dino-wrap" class="dino-wrap anim-breathe"></div>
+              </button>
+              <div class="pill color-only" style="margin-top:2px;font-size:11px;">
+                <span id="dino-action-label">麻糬 · 1 歲 斑點恐龍蛋</span>
+              </div>
+            </div>
+
+            <div id="gen1-bot" class="gen1-bar bot"></div>
+          </div>
+        </div>
+
+        <!-- Daily Project 50 Tasks (Full Add / Edit / Remove!) -->
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <b id="lbl-tasks-title" style="font-size:14px;">✨ 今日 Project 50 目標</b>
+            <div id="lbl-tasks-sub" style="font-size:10px;font-weight:700;color:var(--text-muted);">+15 🍖/項 · 按 ✏️ 修改或 ✕ 移除</div>
+          </div>
+          <button id="btn-add-task" class="btn btn-primary" onclick="openHabitModal(null)">+ 新增目標</button>
+        </div>
+        <div id="tasks-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </section>
+
+      <!-- ==================== TAB 2: 50 格世界地圖 ==================== -->
+      <section id="tab-map" class="section">
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div id="lbl-map-title" style="font-size:15px;font-weight:900;">🗺️ 50 格環遊世界大富翁</div>
+            <div id="lbl-map-sub" style="font-size:11px;color:var(--text-muted);font-weight:600;margin-top:2px;">完成打卡前進 1 格 · 每 5 格開人生盲盒 🎁</div>
+          </div>
+          <button id="btn-speed-shoes" class="btn btn-primary" onclick="buySpeedShoes()">👟 加速鞋<br><span style="font-size:10px;">25 🍖 (+1格)</span></button>
+        </div>
+        <div class="card" id="world-map-container"></div>
+      </section>
+
+      <!-- ==================== TAB 3: 夢想建築、紀念品與小冊子 ==================== -->
+      <section id="tab-collection" class="section">
+        <!-- 50-Day Memory Booklet & New Season Graduation -->
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <b id="lbl-booklet-title" style="font-size:14px;">📘 Project 50 紀念小冊子（第 <span id="season-num">1</span> 季）</b>
+            <div id="lbl-booklet-sub" style="font-size:11px;color:var(--text-muted);font-weight:600;margin-top:2px;">50 歲後恐龍成為旅人導師，可隨時重溫小冊子並開啟新一季！</div>
+          </div>
+          <button id="btn-open-booklet" class="btn btn-primary" onclick="openBookletModal()" style="flex-shrink:0;">📘 小冊子</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <b id="lbl-buildings-title" style="font-size:14px;">🏛️ 夢想家園建設（永久出現在主畫面）</b>
+            <span class="pill">🍖 <span id="shop-meat">45</span></span>
+          </div>
+          <div id="buildings-grid" class="grid-2"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <b id="lbl-postcards-title" style="font-size:14px;">📮 水彩旅行明信片（7/14/21/28/35/42/50日）</b>
+            <span style="font-size:11px;font-weight:800;color:var(--text-muted);" id="postcard-count">0/7</span>
+          </div>
+          <div id="postcards-grid" class="grid-2"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <b id="lbl-souvenirs-title" style="font-size:14px;">🪟 環球手信透明玻璃展示櫃</b>
+            <span style="font-size:11px;font-weight:800;color:var(--text-muted);" id="souvenir-count">0/10</span>
+          </div>
+          <div id="souvenirs-grid" class="glass-cabinet"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom 3-Tab Navigation -->
+    <nav class="bottom-nav">
+      <button id="nav-habitat" class="nav-btn active" onclick="switchTab('habitat')">
+        <span style="font-size:19px;">🦖</span><span>主畫面棲息地</span>
+      </button>
+      <button id="nav-map" class="nav-btn" onclick="switchTab('map')">
+        <span style="font-size:19px;">🗺️</span><span>50格世界地圖</span>
+      </button>
+      <button id="nav-collection" class="nav-btn" onclick="switchTab('collection')">
+        <span style="font-size:19px;">🏛️</span><span>建築與紀念品</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal: 50-Day Memory Booklet & New Season -->
+  <div id="modal-booklet" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-booklet')">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <b id="booklet-modal-title" style="font-size:15px;">📘 Project 50 歷代紀念小冊子</b>
+        <button class="pill" onclick="closeModal('modal-booklet')">✕</button>
+      </div>
+      <div id="booklet-body" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Habit (with Emoji Picker!) -->
+  <div id="modal-habit" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-habit')">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <b id="habit-modal-title" style="font-size:15px;">✏️ 新增 / 修改目標</b>
+        <button class="pill" onclick="closeModal('modal-habit')">✕</button>
+      </div>
+      <div style="font-size:11px;font-weight:800;color:var(--text-muted);">選擇代表 Emoji</div>
+      <div id="emoji-picker" class="emoji-grid"></div>
+      <div style="font-size:11px;font-weight:800;color:var(--text-muted);">目標名稱（例如：瞓夠八個鐘）</div>
+      <input id="habit-title-in" class="text-input" placeholder="例如：瞓夠八個鐘 🛌" />
+      <div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-top:8px;">簡短說明（可選）</div>
+      <input id="habit-sub-in" class="text-input" placeholder="例如：11:30 前上床睡覺" />
+      <button class="btn btn-primary" style="width:100%;margin-top:12px;padding:10px;" onclick="saveHabitModal()">儲存目標 ✨</button>
+    </div>
+  </div>
+
+  <!-- Modal: 11 Life-Stage Encyclopedia -->
+  <div id="modal-stages" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-stages')">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <b style="font-size:15px;">📖 恐龍人生進化圖鑑（1–50 歲）</b>
+        <button class="pill" onclick="closeModal('modal-stages')">✕</button>
+      </div>
+      <div id="stages-grid" class="grid-2"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Blind Box -->
+  <div id="modal-blindbox" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-blindbox')">
+    <div class="modal-box" style="text-align:center;">
+      <div style="font-size:15px;font-weight:900;margin-bottom:6px;">🎁 抵達里程碑！打開人生盲盒</div>
+      <div id="blindbox-body" style="padding:14px 0;"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeModal('modal-blindbox')">收入展示櫃 ✨</button>
+    </div>
+  </div>
+
+  <!-- Modal: Future Postcard -->
+  <div id="modal-postcard" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-postcard')">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <b id="pc-modal-title" style="font-size:15px;">📮 恐龍寄來的明信片</b>
+        <button class="pill" onclick="closeModal('modal-postcard')">✕</button>
+      </div>
+      <div id="pc-modal-content"></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:10px;" onclick="flipPostcard()">🔄 翻面查看</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORE_KEY = 'dinoLife50_v6';
+
+    const EMOJI_LIST = ['🛌','💧','🏀','💡','🧘','📓','📚','🥗','🏃','✍️','🎨','🎸','💻','🧹','🌱','🎯'];
+
+    const DAY_SCENES = [
+      { id: 'ck', name: 'CK 小鎮', nameEn: 'Český Krumlov' },
+      { id: 'hallstatt', name: 'Hallstatt 湖畔', nameEn: 'Hallstatt Lake' },
+      { id: 'obidos', name: 'Óbidos 白色山城', nameEn: 'Óbidos Town' },
+      { id: 'lisbon', name: '里斯本電車街', nameEn: 'Lisbon Tram St.' },
+      { id: 'seville', name: '西維爾西班牙廣場', nameEn: 'Plaza de España' },
+      { id: 'windmills', name: '白色風車村', nameEn: 'White Windmills' },
+      { id: 'quebec', name: '魁北克城堡酒店', nameEn: 'Château Frontenac' },
+      { id: 'niagara', name: '加拿大尼亞加拉瀑布', nameEn: 'Niagara Falls' },
+      { id: 'venice', name: '威尼斯貢多拉運河', nameEn: 'Venice Gondola' },
+      { id: 'london', name: '英國倫敦橋', nameEn: 'London Bridge' },
+      { id: 'dutch', name: '荷蘭風車村', nameEn: 'Dutch Windmills' },
+      { id: 'swiss', name: '瑞士雪山', nameEn: 'Swiss Alps' },
+      { id: 'colosseum', name: '羅馬鬥獸場', nameEn: 'Colosseum, Rome' },
+      { id: 'bullring', name: '西班牙鬥牛場', nameEn: 'Spanish Bullring' }
+    ];
+    const NIGHT_SCENES = [
+      { id: 'toronto', name: '多倫多 Skyline', nameEn: 'Toronto Skyline' },
+      { id: 'hk', name: '香港維港夜景', nameEn: 'Hong Kong Harbour' },
+      { id: 'fuji_night', name: '星空富士山', nameEn: 'Starry Mt. Fuji' },
+      { id: 'paris', name: '巴黎鐵塔夜景', nameEn: 'Paris Eiffel Tower' },
+      { id: 'nordic', name: '北歐極光玻璃屋', nameEn: 'Nordic Aurora Igloo' }
+    ];
+
+    const LIFE_STAGES = [
+      { id: 1, minDay: 1, maxDay: 3, ageLabel: '1–3歲', ageLabelEn: 'Age 1–3', title: '斑點恐龍蛋', titleEn: 'Spotted Egg', icon: '🥚', desc: '搖晃中的可愛斑點蛋', descEn: 'Wobbling spotted egg' },
+      { id: 2, minDay: 4, maxDay: 5, ageLabel: '4–5歲', ageLabelEn: 'Age 4–5', title: '破殼小恐龍', titleEn: 'Baby Hatchling', icon: '🐣', desc: '剛破殼！頭頂蛋殼＋奶樽', descEn: 'Freshly hatched + bottle' },
+      { id: 3, minDay: 6, maxDay: 10, ageLabel: '6–10歲', ageLabelEn: 'Age 6–10', title: '小學生', titleEn: 'School Dino', icon: '🎒', desc: '戴小黃帽、揹書包、拿書本', descEn: 'Yellow cap & backpack' },
+      { id: 4, minDay: 11, maxDay: 15, ageLabel: '11–15歲', ageLabelEn: 'Age 11–15', title: '運動少年', titleEn: 'Sporty Dino', icon: '🏀', desc: '長出背刺！紅頭帶＋籃球', descEn: 'Headband & basketball' },
+      { id: 5, minDay: 16, maxDay: 20, ageLabel: '16–20歲', ageLabelEn: 'Age 16–20', title: '畢業青年', titleEn: 'Graduate Dino', icon: '🎓', desc: '學士帽＋黑框眼鏡', descEn: 'Grad cap & glasses' },
+      { id: 6, minDay: 21, maxDay: 25, ageLabel: '21–25歲', ageLabelEn: 'Age 21–25', title: '職場新人', titleEn: 'Rookie Pro', icon: '💼', desc: '小領帶＋公事包＋咖啡', descEn: 'Red tie & briefcase' },
+      { id: 7, minDay: 26, maxDay: 30, ageLabel: '26–30歲', ageLabelEn: 'Age 26–30', title: '專業精英', titleEn: 'Elite Pro', icon: '💻', desc: '金絲眼鏡＋迷你筆電', descEn: 'Gold glasses & laptop' },
+      { id: 8, minDay: 31, maxDay: 35, ageLabel: '31–35歲', ageLabelEn: 'Age 31–35', title: '環球探險家', titleEn: 'World Explorer', icon: '📷', desc: '探險帽＋相機＋行李箱', descEn: 'Safari hat & camera' },
+      { id: 9, minDay: 36, maxDay: 40, ageLabel: '36–40歲', ageLabelEn: 'Age 36–40', title: '藝術生活家', titleEn: 'Artist Dino', icon: '🎨', desc: '貝雷帽＋水彩調色盤', descEn: 'Beret & watercolor' },
+      { id: 10, minDay: 41, maxDay: 45, ageLabel: '41–45歲', ageLabelEn: 'Age 41–45', title: '家園建築師', titleEn: 'Home Architect', icon: '🌿', desc: '針織衫＋藍圖＋盆栽', descEn: 'Cozy knit & plant' },
+      { id: 11, minDay: 46, maxDay: 50, ageLabel: '46–50歲', ageLabelEn: 'Age 46–50', title: '傳奇自由恐龍王', titleEn: 'Dino King', icon: '👑', desc: '披風＋皇冠＋金色氣場', descEn: 'Crown & royal cape' }
+    ];
+
+    const MAP_ZONES = [
+      { from: 1, to: 10, nameZh: '🌱 第 1–10 格｜初心校園與森林', nameEn: '🌱 Tiles 1–10 | Campus & Forest' },
+      { from: 11, to: 20, nameZh: '🏀 第 11–20 格｜活力運動場與書海', nameEn: '🏀 Tiles 11–20 | Arena & Library' },
+      { from: 21, to: 35, nameZh: '🏖️ 第 21–35 格｜南半球陽光海岸與電車咖啡街', nameEn: '🏖️ Tiles 21–35 | Southern Coast & Tram Street' },
+      { from: 36, to: 50, nameZh: '🛶 第 36–50 格｜歐洲運河水鄉與童話小鎮', nameEn: '🛶 Tiles 36–50 | European Canals & Fairytale Town' }
+    ];
+
+    // 50 Unique Global Souvenirs for the Transparent Glass Display Cabinet (5 full seasons, zero repeats!)
+    const SOUVENIRS = [
+      { id: 1, emoji: '🐡', nameZh: '香港大澳泡泡魚公仔', nameEn: 'HK Tai O Pufferfish Doll', placeZh: '香港大澳', placeEn: 'Tai O, Hong Kong' },
+      { id: 2, emoji: '🚐', nameZh: '香港雪糕車模型', nameEn: 'HK Ice Cream Van Model', placeZh: '香港街頭', placeEn: 'Hong Kong' },
+      { id: 3, emoji: '🎭', nameZh: '威尼斯面具節面具', nameEn: 'Venice Carnival Mask', placeZh: '意大利威尼斯', placeEn: 'Venice, Italy' },
+      { id: 4, emoji: '🛶', nameZh: '威尼斯貢多拉船模型', nameEn: 'Venice Gondola Model', placeZh: '意大利威尼斯', placeEn: 'Venice, Italy' },
+      { id: 5, emoji: '⚽', nameZh: '巴西森巴紀念足球', nameEn: 'Brazil Samba Football', placeZh: '巴西里約', placeEn: 'Rio, Brazil' },
+      { id: 6, emoji: '🚋', nameZh: '里斯本 28 號電車模型', nameEn: 'Lisbon Tram 28 Model', placeZh: '葡萄牙里斯本', placeEn: 'Lisbon, Portugal' },
+      { id: 7, emoji: '🎐', nameZh: '富士山玻璃風鈴', nameEn: 'Mt. Fuji Wind Chime', placeZh: '日本富士山', placeEn: 'Mt. Fuji, Japan' },
+      { id: 8, emoji: '🪆', nameZh: '捷克布拉格木偶', nameEn: 'Prague Marionette', placeZh: '捷克布拉格', placeEn: 'Prague, Czechia' },
+      { id: 9, emoji: '🍁', nameZh: '加拿大楓糖漿玻璃瓶', nameEn: 'Canadian Maple Syrup', placeZh: '加拿大多倫多', placeEn: 'Toronto, Canada' },
+      { id: 10, emoji: '💃', nameZh: '西維爾彩繪花磚', nameEn: 'Seville Azulejo Tile', placeZh: '西班牙西維爾', placeEn: 'Seville, Spain' },
+      { id: 11, emoji: '🦊', nameZh: '京都伏見稻荷狐狸面具', nameEn: 'Kyoto Fox Mask', placeZh: '日本京都', placeEn: 'Kyoto, Japan' },
+      { id: 12, emoji: '🎎', nameZh: '韓國傳統韓服公仔', nameEn: 'Korean Hanbok Doll', placeZh: '韓國首爾', placeEn: 'Seoul, Korea' },
+      { id: 13, emoji: '🍊', nameZh: '濟州島石頭爺爺擺設', nameEn: 'Jeju Dol Hareubang', placeZh: '韓國濟州島', placeEn: 'Jeju, Korea' },
+      { id: 14, emoji: '🏮', nameZh: '會安絲綢手繪燈籠', nameEn: 'Hoi An Silk Lantern', placeZh: '越南會安', placeEn: 'Hoi An, Vietnam' },
+      { id: 15, emoji: '☕', nameZh: '越南滴漏咖啡壺', nameEn: 'Vietnamese Phin Filter', placeZh: '越南河內', placeEn: 'Hanoi, Vietnam' },
+      { id: 16, emoji: '🥧', nameZh: '澳門葡撻造型磁貼', nameEn: 'Macau Egg Tart Magnet', placeZh: '澳門大三巴', placeEn: 'Macau' },
+      { id: 17, emoji: '🐨', nameZh: '悉尼無尾熊毛公仔', nameEn: 'Sydney Koala Plush', placeZh: '澳洲悉尼', placeEn: 'Sydney, Australia' },
+      { id: 18, emoji: '☕', nameZh: '墨爾本巷弄手沖咖啡杯', nameEn: 'Melbourne KeepCup', placeZh: '澳洲墨爾本', placeEn: 'Melbourne, Australia' },
+      { id: 19, emoji: '🏄', nameZh: '黃金海岸迷你衝浪板', nameEn: 'Gold Coast Mini Surfboard', placeZh: '澳洲黃金海岸', placeEn: 'Gold Coast, Australia' },
+      { id: 20, emoji: '🦘', nameZh: '布里斯班袋鼠木雕', nameEn: 'Brisbane Kangaroo Carving', placeZh: '澳洲布里斯班', placeEn: 'Brisbane, Australia' },
+      { id: 21, emoji: '🐾', nameZh: '塔斯曼尼亞惡魔公仔', nameEn: 'Tasmanian Devil Plush', placeZh: '塔斯曼尼亞', placeEn: 'Tasmania, Australia' },
+      { id: 22, emoji: '🥝', nameZh: '紐西蘭奇異鳥木雕', nameEn: 'NZ Kiwi Bird Carving', placeZh: '紐西蘭皇后鎮', placeEn: 'New Zealand' },
+      { id: 23, emoji: '🦒', nameZh: '肯亞手工木雕長頸鹿', nameEn: 'Kenya Wooden Giraffe', placeZh: '非洲肯亞', placeEn: 'Kenya' },
+      { id: 24, emoji: '🏀', nameZh: 'NBA 冠軍迷你金籃球', nameEn: 'NBA Mini Gold Basketball', placeZh: '美國洛杉磯', placeEn: 'USA' },
+      { id: 25, emoji: '🗽', nameZh: '紐約自由神像銅模型', nameEn: 'Statue of Liberty Mini', placeZh: '美國紐約', placeEn: 'New York, USA' },
+      { id: 26, emoji: '🏜️', nameZh: '大峽谷紅岩沙畫瓶', nameEn: 'Grand Canyon Sand Bottle', placeZh: '美國大峽谷', placeEn: 'Grand Canyon, USA' },
+      { id: 27, emoji: '🐧', nameZh: '南極帝王企鵝水晶擺設', nameEn: 'Antarctic Penguin Crystal', placeZh: '南極洲', placeEn: 'Antarctica' },
+      { id: 28, emoji: '🔮', nameZh: '北極極光水晶球', nameEn: 'Arctic Aurora Globe', placeZh: '北極圈', placeEn: 'Arctic Circle' },
+      { id: 29, emoji: '🗼', nameZh: '巴黎艾菲爾鐵塔鑰匙扣', nameEn: 'Paris Eiffel Tower Mini', placeZh: '法國巴黎', placeEn: 'Paris, France' },
+      { id: 30, emoji: '🚌', nameZh: '倫敦紅色雙層巴士模型', nameEn: 'London Double-Decker Bus', placeZh: '英國倫敦', placeEn: 'London, UK' },
+      { id: 31, emoji: '🔔', nameZh: '瑞士阿爾卑斯牛鈴', nameEn: 'Swiss Alpine Cowbell', placeZh: '瑞士少女峰', placeEn: 'Switzerland' },
+      { id: 32, emoji: '🧿', nameZh: '希臘藍眼睛護身符', nameEn: 'Santorini Evil Eye Charm', placeZh: '希臘聖托里尼', placeEn: 'Santorini, Greece' },
+      { id: 33, emoji: '🌷', nameZh: '荷蘭手繪木屐', nameEn: 'Dutch Painted Clogs', placeZh: '荷蘭風車村', placeEn: 'Netherlands' },
+      { id: 34, emoji: '🧂', nameZh: 'Hallstatt 岩鹽玻璃樽', nameEn: 'Hallstatt Salt Jar', placeZh: '奧地利 Hallstatt', placeEn: 'Hallstatt, Austria' },
+      { id: 35, emoji: '🍒', nameZh: 'Óbidos 櫻桃酒朱古力杯', nameEn: 'Óbidos Ginja Cup', placeZh: '葡萄牙 Óbidos', placeEn: 'Óbidos, Portugal' },
+      { id: 36, emoji: '🦙', nameZh: '秘魯馬丘比丘羊駝公仔', nameEn: 'Peru Alpaca Plush', placeZh: '秘魯馬丘比丘', placeEn: 'Peru' },
+      { id: 37, emoji: '🐪', nameZh: '埃及金字塔紙莎草畫', nameEn: 'Egypt Papyrus Art', placeZh: '埃及開羅', placeEn: 'Egypt' },
+      { id: 38, emoji: '🪔', nameZh: '摩洛哥黃銅鏤空燈', nameEn: 'Moroccan Brass Lantern', placeZh: '摩洛哥舍夫沙萬', placeEn: 'Morocco' },
+      { id: 39, emoji: '🐘', nameZh: '泰國手工彩繪小象', nameEn: 'Thai Painted Elephant', placeZh: '泰國清邁', placeEn: 'Thailand' },
+      { id: 40, emoji: '🧋', nameZh: '台灣珍珠奶茶造型杯', nameEn: 'Taiwan Bubble Tea Mini', placeZh: '台灣台北', placeEn: 'Taiwan' },
+      { id: 41, emoji: '🦁', nameZh: '新加坡魚尾獅迷你雕像', nameEn: 'Singapore Merlion Mini', placeZh: '新加坡', placeEn: 'Singapore' },
+      { id: 42, emoji: '🌺', nameZh: '夏威夷花環烏克麗麗', nameEn: 'Hawaii Mini Ukulele', placeZh: '美國夏威夷', placeEn: 'Hawaii, USA' },
+      { id: 43, emoji: '🌉', nameZh: '三藩市金門大橋模型', nameEn: 'Golden Gate Bridge Mini', placeZh: '美國三藩市', placeEn: 'San Francisco, USA' },
+      { id: 44, emoji: '🐻‍❄️', nameZh: '冰島極光北極熊擺設', nameEn: 'Iceland Polar Bear', placeZh: '冰島雷克雅未克', placeEn: 'Iceland' },
+      { id: 45, emoji: '🎸', nameZh: '墨西哥亡靈節迷你結他', nameEn: 'Mexico Fiesta Guitar', placeZh: '墨西哥', placeEn: 'Mexico' },
+      { id: 46, emoji: '🍡', nameZh: '北海道薰衣草香包', nameEn: 'Hokkaido Lavender Pouch', placeZh: '日本北海道', placeEn: 'Hokkaido, Japan' },
+      { id: 47, emoji: '🐚', nameZh: '沖繩星砂玻璃瓶', nameEn: 'Okinawa Star Sand Bottle', placeZh: '日本沖繩', placeEn: 'Okinawa, Japan' },
+      { id: 48, emoji: '🍫', nameZh: '比利時松露朱古力鐵盒', nameEn: 'Belgian Chocolate Tin', placeZh: '比利時布魯日', placeEn: 'Belgium' },
+      { id: 49, emoji: '🎻', nameZh: '維也納金色小提琴音樂盒', nameEn: 'Vienna Violin Music Box', placeZh: '奧地利維也納', placeEn: 'Vienna, Austria' },
+      { id: 50, emoji: '🧭', nameZh: '環球探險家黃金羅盤', nameEn: 'Grand Explorer Compass', placeZh: '世界盡頭', placeEn: 'World Finale' }
+    ];
+
+    const BUILDINGS = [
+      { id: 'studio', emoji: '🎨', nameZh: '河畔畫室', nameEn: 'Riverside Studio', cost: 60, descZh: '常駐主畫面的陽光木造畫室', descEn: 'Cozy sunlit art studio in habitat' },
+      { id: 'monument', emoji: '✈️', nameZh: '環球機票紀念碑', nameEn: 'World Ticket Monument', cost: 80, descZh: '象徵隨時出發看世界的自由地標', descEn: 'Symbol of freedom to explore' },
+      { id: 'cafe', emoji: '☕', nameZh: '露天咖啡座', nameEn: 'Open-Air Cafe', cost: 100, descZh: '擺著陽傘與手沖咖啡的慢活角落', descEn: 'Slow-living pour-over coffee spot' },
+      { id: 'igloo', emoji: '🏡', nameZh: '極光玻璃屋', nameEn: 'Aurora Glass House', cost: 140, descZh: '躺在裡面就能看滿天星光', descEn: 'Stargaze from a cozy glass dome' }
+    ];
+
+    const SEASON_COLORS = ['#6FD49E', '#F9A8D4', '#FDE047', '#7DD3FC'];
+
+    // 50 Global Watercolor Travel Postcards (Zero repeats across seasons!)
+    const POSTCARD_PLACES = [
+      ['日本富士山', 'Mt. Fuji, Japan', 'fuji_night', '#F472B6'],
+      ['日本京都鳥居', 'Kyoto Fushimi Inari', 'ck', '#FB923C'],
+      ['日本東京鐵塔', 'Tokyo Tower, Japan', 'toronto', '#FACC15'],
+      ['日本北海道花田', 'Hokkaido Lavender', 'windmills', '#C084FC'],
+      ['日本沖繩蔚藍海', 'Okinawa Beach', 'hallstatt', '#38BDF8'],
+      ['韓國首爾南山塔', 'Seoul Namsan Tower', 'toronto', '#F472B6'],
+      ['韓國濟州島海岸', 'Jeju Island, Korea', 'hallstatt', '#FB923C'],
+      ['韓國釜山甘川洞', 'Busan Gamcheon Village', 'lisbon', '#60A5FA'],
+      ['越南下龍灣', 'Ha Long Bay, Vietnam', 'hallstatt', '#34D399'],
+      ['越南會安燈籠夜', 'Hoi An Lanterns', 'hk', '#FACC15'],
+      ['越南峴港佛手橋', 'Da Nang Golden Bridge', 'seville', '#FB923C'],
+      ['澳門大三巴牌坊', 'Macau St. Paul Ruins', 'seville', '#F472B6'],
+      ['香港維多利亞港', 'Hong Kong Harbour', 'hk', '#FDE047'],
+      ['香港大澳棚屋', 'Tai O Stilt Houses', 'ck', '#38BDF8'],
+      ['澳洲悉尼歌劇院', 'Sydney Opera House', 'hallstatt', '#60A5FA'],
+      ['澳洲墨爾本電車街', 'Melbourne Tram Street', 'lisbon', '#FACC15'],
+      ['澳洲布里斯班河畔', 'Brisbane Riverfront', 'ck', '#34D399'],
+      ['澳洲黃金海岸', 'Gold Coast Surfers', 'hallstatt', '#FB923C'],
+      ['塔斯曼尼亞搖籃山', 'Tasmania Cradle Mtn', 'hallstatt', '#A78BFA'],
+      ['澳洲大堡礁', 'Great Barrier Reef', 'hallstatt', '#38BDF8'],
+      ['澳洲烏魯魯紅岩', 'Uluru Red Rock', 'seville', '#F97316'],
+      ['紐西蘭皇后鎮', 'Queenstown, NZ', 'hallstatt', '#34D399'],
+      ['紐西蘭米佛峽灣', 'Milford Sound, NZ', 'hallstatt', '#60A5FA'],
+      ['紐西蘭哈比村', 'Hobbiton, NZ', 'windmills', '#4ADE80'],
+      ['非洲肯亞動物大遷徙', 'Kenya Great Migration', 'windmills', '#F59E0B'],
+      ['埃及吉薩金字塔', 'Pyramids of Giza', 'seville', '#FACC15'],
+      ['摩洛哥藍色山城', 'Chefchaouen, Morocco', 'obidos', '#60A5FA'],
+      ['南非開普敦桌山', 'Cape Town Table Mtn', 'hallstatt', '#FB923C'],
+      ['美國 NBA 籃球主場', 'USA NBA Arena', 'toronto', '#F97316'],
+      ['美國紐約自由神像', 'Statue of Liberty, NY', 'toronto', '#34D399'],
+      ['美國大峽谷', 'Grand Canyon, USA', 'seville', '#EF4444'],
+      ['美國三藩市金門橋', 'Golden Gate Bridge', 'lisbon', '#F87171'],
+      ['美國夏威夷日落', 'Hawaii Sunset', 'seville', '#F472B6'],
+      ['加拿大多倫多夜景', 'Toronto CN Tower', 'toronto', '#A78BFA'],
+      ['加拿大班夫露易絲湖', 'Banff Lake Louise', 'hallstatt', '#38BDF8'],
+      ['加拿大尼亞加拉瀑布', 'Niagara Falls', 'hallstatt', '#60A5FA'],
+      ['加拿大黃刀鎮極光', 'Yellowknife Aurora', 'fuji_night', '#34D399'],
+      ['捷克 CK 童話小鎮', 'Český Krumlov', 'ck', '#F472B6'],
+      ['奧地利 Hallstatt', 'Hallstatt Lakeside', 'hallstatt', '#34D399'],
+      ['葡萄牙 Óbidos', 'Óbidos White Town', 'obidos', '#FACC15'],
+      ['葡萄牙里斯本電車', 'Lisbon Tram 28', 'lisbon', '#FACC15'],
+      ['西班牙西維爾廣場', 'Plaza de España', 'seville', '#60A5FA'],
+      ['西班牙白色風車村', 'Consuegra Windmills', 'windmills', '#FB923C'],
+      ['意大利威尼斯運河', 'Venice Canals', 'ck', '#F472B6'],
+      ['法國巴黎鐵塔', 'Eiffel Tower, Paris', 'toronto', '#C084FC'],
+      ['希臘聖托里尼藍頂', 'Santorini, Greece', 'obidos', '#38BDF8'],
+      ['瑞士雪山列車', 'Swiss Alps Express', 'hallstatt', '#F87171'],
+      ['英國倫敦泰晤士河', 'London Thames', 'toronto', '#EF4444'],
+      ['南極冰川與企鵝', 'Antarctica Penguins', 'fuji_night', '#7DD3FC'],
+      ['北極極光星空', 'Arctic Aurora Sky', 'fuji_night', '#5CE1A8']
+    ];
+
+    const POSTCARDS = POSTCARD_PLACES.map((p, i) => ({
+      id: i + 1,
+      day: [7, 14, 21, 28, 35, 42, 50][i % 7],
+      placeZh: p[0], placeEn: p[1], sc: p[2], friendColor: p[3],
+      friendNameZh: '當地恐龍好朋友', friendNameEn: 'Local Dino Buddy',
+      letterZh: `親愛的主人：我在「${p[0]}」遇到超友善的當地恐龍朋友，一起在美景前拍了這張水彩合照！謝謝你每天堅持 Project 50，才讓我能環遊世界！`,
+      letterEn: `Dear Owner: I met a super friendly dino buddy at ${p[1]} and we took this watercolor photo together! Thank you for your daily Project 50 consistency!`
+    }));
+
+    function defaultTasks() {
+      return [
+        { id: 'water', type: 'water', emoji: '💧', title: '飲水目標（2,500ml）', sub: '雙手捧大水壺咕嚕咕嚕喝水', action: 'drink' },
+        { id: 'exercise', type: 'normal', emoji: '🏀', title: '每日運動（Exercise）', sub: '戴頭帶練習定點投籃／舉啞鈴', action: 'shoot' },
+        { id: 'think', type: 'note', emoji: '💡', title: '閱讀 / 批判思考（Think Again）', sub: '坐書桌翻書寫筆記、亮起燈泡', action: 'study' },
+        { id: 'mindful', type: 'normal', emoji: '🧘', title: '靜心冥想（Mindfulness）', sub: '盤腿離地漂浮打坐＋星塵上升', action: 'meditate' },
+        { id: 'reflect', type: 'note', emoji: '📓', title: '每日反思（Reflection）', sub: '抱著日記本點頭微笑記錄心情', action: 'reflect' }
+      ];
+    }
+
+    function defaultState() {
+      return {
+        day: 1, tile: 1, meat: 45,
+        lang: 'zh',
+        retro90s: false, timeMode: 'auto', pajamaMode: 'auto', // 'auto' | 'on' | 'off'
+        daySceneIdx: 0, nightSceneIdx: 0,
+        waterMl: 0, todayDone: {}, notes: {},
+        tasks: defaultTasks(),
+        unlockedSouvenirs: [], unlockedBuildings: [], unlockedPostcards: []
+      };
+    }
+
+    let state = loadState();
+    let currentAction = null, actionTimer = null, activePostcard = null, pcFlipped = false;
+    let editingHabitId = null, pickedEmoji = '🛌';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return defaultState();
+        const p = JSON.parse(raw);
+        return { ...defaultState(), ...p, tasks: Array.isArray(p.tasks) ? p.tasks : defaultTasks() };
+      } catch { return defaultState(); }
+    }
+    function saveState() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+    function isNight() {
+      if (state.timeMode === 'day') return false;
+      if (state.timeMode === 'night') return true;
+      const h = new Date().getHours();
+      return h >= 19 || h < 6;
+    }
+    function isSleeping() {
+      if (state.pajamaMode === 'on') return true;
+      if (state.pajamaMode === 'off') return false;
+      const h = new Date().getHours();
+      return h >= 23 || h < 6;
+    }
+    function getStage(day = state.day) { return LIFE_STAGES.find(s => day >= s.minDay && day <= s.maxDay) || LIFE_STAGES[LIFE_STAGES.length - 1]; }
+    function getActiveScene() { return isNight() ? NIGHT_SCENES[state.nightSceneIdx % NIGHT_SCENES.length] : DAY_SCENES[state.daySceneIdx % DAY_SCENES.length]; }
+
+    /* ==================== PURE PIXEL-ART 90s GEN 1 ICONS ==================== */
+    function renderGen1Icons() {
+      const p = '#1A2418';
+      const mk = (r) => `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" style="width:15px;height:15px;">${r}</svg>`;
+      document.getElementById('gen1-top').innerHTML = [
+        mk(`<rect x="1" y="3" width="4" height="3" fill="${p}"/><rect x="5" y="4" width="2" height="1" fill="${p}"/><rect x="6" y="3" width="1" height="3" fill="${p}"/>`),
+        mk(`<rect x="3" y="1" width="2" height="1" fill="${p}"/><rect x="2" y="2" width="4" height="3" fill="${p}"/><rect x="3" y="5" width="2" height="2" fill="${p}"/>`),
+        mk(`<rect x="1" y="3" width="6" height="3" fill="${p}"/><rect x="2" y="4" width="1" height="1" fill="#B9C7A3"/><rect x="5" y="4" width="1" height="1" fill="#B9C7A3"/>`),
+        mk(`<rect x="3" y="1" width="2" height="6" fill="${p}"/><rect x="1" y="3" width="6" height="2" fill="${p}"/>`)
+      ].join('');
+      document.getElementById('gen1-bot').innerHTML = [
+        mk(`<rect x="2" y="2" width="4" height="2" fill="${p}"/><rect x="1" y="4" width="6" height="2" fill="${p}"/>`),
+        mk(`<rect x="1" y="2" width="6" height="5" fill="${p}"/><rect x="2" y="3" width="4" height="2" fill="#B9C7A3"/>`),
+        mk(`<rect x="2" y="2" width="2" height="4" fill="${p}"/><rect x="4" y="1" width="2" height="6" fill="${p}"/>`),
+        mk(`<rect x="2" y="1" width="4" height="1" fill="${p}"/><rect x="1" y="2" width="1" height="4" fill="${p}"/><rect x="6" y="2" width="1" height="4" fill="${p}"/><rect x="2" y="6" width="4" height="1" fill="${p}"/><rect x="3" y="3" width="1" height="1" fill="${p}"/><rect x="5" y="3" width="1" height="1" fill="${p}"/>`)
+      ].join('');
+    }
+
+    /* ==================== CLEAR CUTE STORYBOOK WORLD LANDMARK BACKGROUNDS ==================== */
+    function renderScenerySVG() {
+      if (state.retro90s) return '';
+      const sc = getActiveScene().id;
+
+      if (sc === 'ck') {
+        // Český Krumlov: Iconic striped castle tower + red roofs + winding Vltava river
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <circle cx="310" cy="36" r="16" fill="#FEF08A"/>
+          <ellipse cx="95" cy="40" rx="28" ry="10" fill="#FFF" opacity="0.85"/><ellipse cx="118" cy="36" rx="18" ry="8" fill="#FFF" opacity="0.85"/>
+          <!-- Green Hills -->
+          <path d="M0 155 Q90 105 190 140 Q280 110 360 148 L360 240 L0 240 Z" fill="#86CC7A"/>
+          <!-- Iconic CK Castle Round Tower -->
+          <rect x="48" y="60" width="24" height="82" fill="#FDE68A" stroke="#78350F" stroke-width="1.5"/>
+          <rect x="46" y="84" width="28" height="8" fill="#F87171"/><rect x="46" y="102" width="28" height="8" fill="#60A5FA"/>
+          <polygon points="44,60 60,26 76,60" fill="#1F8A70" stroke="#115E59" stroke-width="1.5"/>
+          <!-- Red-Roofed Bohemian Houses -->
+          <rect x="14" y="108" width="32" height="36" fill="#FFF7ED" stroke="#9A3412" stroke-width="1.2"/><polygon points="10,108 30,90 50,108" fill="#D95338"/>
+          <rect x="76" y="102" width="38" height="42" fill="#FEF3C7" stroke="#9A3412" stroke-width="1.2"/><polygon points="72,102 95,82 118,102" fill="#C84630"/>
+          <rect x="242" y="106" width="38" height="38" fill="#FFFBEB" stroke="#9A3412" stroke-width="1.2"/><polygon points="238,106 261,88 284,106" fill="#E05A3F"/>
+          <rect x="284" y="112" width="36" height="32" fill="#FEF9C3" stroke="#9A3412" stroke-width="1.2"/><polygon points="280,112 302,94 324,112" fill="#C84630"/>
+          <!-- Winding Vltava River -->
+          <path d="M0 162 Q100 144 180 165 Q270 186 360 162 L360 190 Q270 212 180 192 Q100 172 0 190 Z" fill="#60A5FA" opacity="0.65"/>
+        </svg>`;
+      }
+      if (sc === 'hallstatt') {
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <circle cx="305" cy="36" r="15" fill="#FEF08A"/>
+          <!-- Steep Snow-Capped Alps -->
+          <polygon points="-10,152 80,34 170,152" fill="#6488B0"/><polygon points="56,66 80,34 104,66 90,60 80,70 70,60" fill="#F8FAFC"/>
+          <polygon points="140,152 245,42 355,152" fill="#52769E"/><polygon points="218,70 245,42 272,70 258,64 245,74 232,64" fill="#F8FAFC"/>
+          <!-- Iconic Lakeside Lutheran Church Spire -->
+          <rect x="52" y="96" width="18" height="54" fill="#F8FAFC" stroke="#334155" stroke-width="1.5"/>
+          <polygon points="50,96 61,52 72,96" fill="#334155"/>
+          <rect x="74" y="116" width="28" height="34" fill="#FDE68A" stroke="#78350F" stroke-width="1.2"/><polygon points="70,116 88,100 106,116" fill="#B45309"/>
+          <rect x="262" y="114" width="34" height="36" fill="#FED7AA" stroke="#78350F" stroke-width="1.2"/><polygon points="258,114 279,98 300,114" fill="#9A3412"/>
+          <!-- Shimmering Hallstatt Lake -->
+          <rect x="0" y="148" width="360" height="92" fill="#3B82F6" opacity="0.45"/>
+          <line x1="48" y1="162" x2="76" y2="162" stroke="#FFF" stroke-width="2" opacity="0.6"/>
+          <line x1="255" y1="168" x2="295" y2="168" stroke="#FFF" stroke-width="2" opacity="0.5"/>
+        </svg>`;
+      }
+      if (sc === 'obidos') {
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <circle cx="52" cy="38" r="16" fill="#FEF08A"/>
+          <!-- Castle Wall on Hill -->
+          <path d="M0 148 Q180 116 360 148 L360 240 L0 240 Z" fill="#A3D98B"/>
+          <rect x="26" y="72" width="38" height="72" fill="#E7DFD3" stroke="#78716C" stroke-width="1.5"/>
+          <rect x="24" y="64" width="9" height="9" fill="#E7DFD3" stroke="#78716C"/><rect x="40" y="64" width="9" height="9" fill="#E7DFD3" stroke="#78716C"/><rect x="56" y="64" width="9" height="9" fill="#E7DFD3" stroke="#78716C"/>
+          <!-- Whitewashed Houses with Yellow & Cobalt Blue Trim -->
+          <rect x="74" y="102" width="44" height="44" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/><rect x="74" y="136" width="44" height="10" fill="#FACC15"/>
+          <polygon points="70,102 96,84 122,102" fill="#D95338"/>
+          <rect x="244" y="104" width="46" height="42" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/><rect x="244" y="136" width="46" height="10" fill="#2563EB"/>
+          <polygon points="240,104 267,86 294,104" fill="#C84630"/>
+        </svg>`;
+      }
+      if (sc === 'lisbon') {
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <!-- 25 de Abril Red Suspension Bridge -->
+          <path d="M180 132 L215 62 L255 132 M215 62 Q280 110 360 124" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+          <line x1="180" y1="126" x2="360" y2="126" stroke="#DC2626" stroke-width="3"/>
+          <!-- Pastel Lisbon Buildings -->
+          <rect x="16" y="88" width="38" height="58" fill="#FBCFE8" stroke="#9D174D" stroke-width="1.2"/><polygon points="12,88 35,74 58,88" fill="#DC583B"/>
+          <rect x="58" y="78" width="42" height="68" fill="#FEF08A" stroke="#854D0E" stroke-width="1.2"/><polygon points="54,78 79,62 104,78" fill="#C84630"/>
+          <rect x="104" y="96" width="36" height="50" fill="#BAE6FD" stroke="#075985" stroke-width="1.2"/><polygon points="100,96 122,82 144,96" fill="#DC583B"/>
+          <!-- Iconic Yellow Tram 28 -->
+          <g transform="translate(248, 114)">
+            <line x1="26" y1="0" x2="32" y2="-10" stroke="#334155" stroke-width="2"/>
+            <rect x="0" y="0" width="56" height="30" rx="6" fill="#FACC15" stroke="#854D0E" stroke-width="1.8"/>
+            <rect x="6" y="5" width="12" height="11" rx="2" fill="#E0F2FE"/><rect x="22" y="5" width="12" height="11" rx="2" fill="#E0F2FE"/><rect x="38" y="5" width="12" height="11" rx="2" fill="#E0F2FE"/>
+          </g>
+        </svg>`;
+      }
+      if (sc === 'seville') {
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <circle cx="180" cy="36" r="16" fill="#FDE047"/>
+          <!-- Plaza de España Twin Towers & Grand Arched Colonnade -->
+          <rect x="20" y="52" width="24" height="96" fill="#D97757" stroke="#7C2D12" stroke-width="1.4"/><polygon points="18,52 32,30 46,52" fill="#B45309"/>
+          <rect x="316" y="52" width="24" height="96" fill="#D97757" stroke="#7C2D12" stroke-width="1.4"/><polygon points="314,52 328,30 342,52" fill="#B45309"/>
+          <rect x="44" y="94" width="272" height="54" fill="#E89A78" stroke="#7C2D12" stroke-width="1.2"/>
+          <path d="M58 148 V116 Q70 104 82 116 V148 M98 148 V116 Q110 104 122 116 V148 M238 148 V116 Q250 104 262 116 V148 M278 148 V116 Q290 104 302 116 V148" fill="#7C2D12" opacity="0.45"/>
+          <rect x="0" y="148" width="360" height="22" fill="#38BDF8" opacity="0.5"/>
+        </svg>`;
+      }
+      if (sc === 'windmills') {
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <circle cx="305" cy="36" r="15" fill="#FEF08A"/>
+          <path d="M0 156 Q90 106 185 138 Q275 104 360 148 L360 240 L0 240 Z" fill="#D9C89A"/>
+          <!-- 3 White Windmills -->
+          <g transform="translate(46,74)"><rect x="0" y="16" width="26" height="54" fill="#FFF" stroke="#475569" stroke-width="1.4"/><polygon points="-2,16 13,0 28,16" fill="#334155"/><line x1="-12" y1="-4" x2="38" y2="46" stroke="#78350F" stroke-width="2.6"/><line x1="38" y1="-4" x2="-12" y2="46" stroke="#78350F" stroke-width="2.6"/></g>
+          <g transform="translate(268,78)"><rect x="0" y="16" width="26" height="54" fill="#FFF" stroke="#475569" stroke-width="1.4"/><polygon points="-2,16 13,0 28,16" fill="#334155"/><line x1="-12" y1="-4" x2="38" y2="46" stroke="#78350F" stroke-width="2.6"/><line x1="38" y1="-4" x2="-12" y2="46" stroke="#78350F" stroke-width="2.6"/></g>
+        </svg>`;
+      }
+      if (sc === 'toronto') {
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <circle cx="48" cy="28" r="1.8" fill="#FFF"/><circle cx="180" cy="22" r="1.5" fill="#BAE6FD"/><circle cx="310" cy="34" r="12" fill="#FEF9C3"/>
+          <!-- Downtown Towers -->
+          <rect x="20" y="92" width="28" height="64" fill="#1E3A5F"/><rect x="52" y="74" width="32" height="82" fill="#254773"/>
+          <rect x="240" y="84" width="34" height="72" fill="#1B3558"/><rect x="278" y="98" width="30" height="58" fill="#23426B"/>
+          <!-- Iconic CN Tower -->
+          <polygon points="98,156 104,48 109,48 115,156" fill="#4672AD"/>
+          <ellipse cx="106.5" cy="64" rx="14" ry="5.5" fill="#7DD3FC"/>
+          <rect x="105.5" y="18" width="2" height="32" fill="#BAE6FD"/><circle cx="106.5" cy="18" r="2.5" fill="#F43F5E"/>
+          <!-- Rogers Centre Dome -->
+          <path d="M120 156 Q142 126 164 156 Z" fill="#CBD5E1" opacity="0.8"/>
+          <rect x="0" y="154" width="360" height="86" fill="#0D213D" opacity="0.72"/>
+          <line x1="94" y1="168" x2="120" y2="168" stroke="#7DD3FC" stroke-width="2.5" opacity="0.6"/>
+        </svg>`;
+      }
+      if (sc === 'hk') {
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <circle cx="52" cy="24" r="1.8" fill="#FFF"/><circle cx="290" cy="28" r="1.8" fill="#FEF08A"/>
+          <path d="M0 156 Q95 92 185 128 Q275 96 360 156 Z" fill="#132544"/>
+          <!-- Bank of China Tower (Iconic X-bracing) -->
+          <rect x="44" y="52" width="30" height="104" fill="#1E3A5F" stroke="#7DD3FC" stroke-width="1.5"/>
+          <line x1="44" y1="52" x2="74" y2="88" stroke="#7DD3FC" stroke-width="1.2"/><line x1="74" y1="52" x2="44" y2="88" stroke="#7DD3FC" stroke-width="1.2"/>
+          <line x1="44" y1="88" x2="74" y2="124" stroke="#7DD3FC" stroke-width="1.2"/><line x1="74" y1="88" x2="44" y2="124" stroke="#7DD3FC" stroke-width="1.2"/>
+          <line x1="59" y1="32" x2="59" y2="52" stroke="#BAE6FD" stroke-width="1.8"/>
+          <!-- IFC2 -->
+          <rect x="264" y="42" width="30" height="114" fill="#254875" stroke="#93C5FD" stroke-width="1.4"/>
+          <rect x="298" y="82" width="26" height="74" fill="#1D385C"/>
+          <!-- Victoria Harbour Neon Reflections -->
+          <rect x="0" y="154" width="360" height="86" fill="#0B1C36" opacity="0.76"/>
+          <line x1="44" y1="168" x2="78" y2="168" stroke="#38BDF8" stroke-width="2.5" opacity="0.65"/>
+          <line x1="264" y1="170" x2="300" y2="170" stroke="#F472B6" stroke-width="2.5" opacity="0.55"/>
+        </svg>`;
+      }
+      if (sc === 'quebec') {
+        // Château Frontenac (Iconic green copper roofs + brick castle towers)
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <circle cx="305" cy="36" r="15" fill="#FEF08A"/>
+          <rect x="64" y="84" width="232" height="72" fill="#B45309" stroke="#78350F" stroke-width="1.5"/>
+          <rect x="148" y="46" width="64" height="110" fill="#C2621A" stroke="#78350F" stroke-width="1.5"/>
+          <polygon points="140,48 180,14 220,48" fill="#1F8A70" stroke="#115E59" stroke-width="1.5"/>
+          <polygon points="56,86 82,52 108,86" fill="#1F8A70"/><polygon points="252,86 278,52 304,86" fill="#1F8A70"/>
+          <rect x="0" y="152" width="360" height="88" fill="#60A5FA" opacity="0.38"/>
+        </svg>`;
+      }
+      if (sc === 'niagara') {
+        // Horseshoe Niagara Falls + mist + rainbow!
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <path d="M90 120 Q180 28 270 120" fill="none" stroke="#F87171" stroke-width="4" opacity="0.55"/>
+          <path d="M95 120 Q180 35 265 120" fill="none" stroke="#FACC15" stroke-width="4" opacity="0.55"/>
+          <path d="M100 120 Q180 42 260 120" fill="none" stroke="#60A5FA" stroke-width="4" opacity="0.55"/>
+          <path d="M0 98 H360 V158 H0 Z" fill="#3B82F6"/>
+          <path d="M36 98 V158 M64 98 V158 M96 98 V158 M240 98 V158 M280 98 V158 M316 98 V158" stroke="#E0F2FE" stroke-width="8" opacity="0.78"/>
+          <ellipse cx="180" cy="160" rx="190" ry="22" fill="#FFF" opacity="0.72"/>
+        </svg>`;
+      }
+      if (sc === 'venice') {
+        // Venice Canal + Pastel Palazzos + Gondola!
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <rect x="16" y="76" width="48" height="76" fill="#FDE68A" stroke="#92400E" stroke-width="1.2"/>
+          <rect x="68" y="88" width="44" height="64" fill="#FBCFE8" stroke="#9D174D" stroke-width="1.2"/>
+          <rect x="248" y="82" width="46" height="70" fill="#FED7AA" stroke="#9A3412" stroke-width="1.2"/>
+          <rect x="298" y="72" width="46" height="80" fill="#BAE6FD" stroke="#075985" stroke-width="1.2"/>
+          <rect x="0" y="148" width="360" height="92" fill="#38BDF8" opacity="0.55"/>
+          <path d="M222 152 Q265 168 308 150 Q296 164 265 164 Q234 164 222 152 Z" fill="#1E293B"/>
+        </svg>`;
+      }
+      if (sc === 'london') {
+        // London Tower Bridge!
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <rect x="68" y="54" width="32" height="102" fill="#E5DEC9" stroke="#57534E" stroke-width="1.5"/><polygon points="65,54 84,30 103,54" fill="#3B82F6"/>
+          <rect x="260" y="54" width="32" height="102" fill="#E5DEC9" stroke="#57534E" stroke-width="1.5"/><polygon points="257,54 276,30 295,54" fill="#3B82F6"/>
+          <rect x="100" y="74" width="160" height="8" fill="#60A5FA" stroke="#1E3A8A" stroke-width="1.2"/>
+          <rect x="0" y="132" width="360" height="10" fill="#2563EB"/>
+          <rect x="0" y="152" width="360" height="88" fill="#60A5FA" opacity="0.4"/>
+        </svg>`;
+      }
+      if (sc === 'dutch') {
+        // Dutch Windmills + Colorful Tulip Fields!
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <g transform="translate(46,66)"><path d="M6 86 L14 20 H30 L38 86 Z" fill="#166534" stroke="#14532D" stroke-width="1.5"/><polygon points="11,20 22,4 33,20" fill="#78350F"/><line x1="-6" y1="-2" x2="50" y2="54" stroke="#78350F" stroke-width="3"/><line x1="50" y1="-2" x2="-6" y2="54" stroke="#78350F" stroke-width="3"/></g>
+          <g transform="translate(264,72)"><path d="M6 80 L14 20 H30 L38 80 Z" fill="#166534" stroke="#14532D" stroke-width="1.5"/><polygon points="11,20 22,4 33,20" fill="#78350F"/><line x1="-6" y1="-2" x2="50" y2="54" stroke="#78350F" stroke-width="3"/><line x1="50" y1="-2" x2="-6" y2="54" stroke="#78350F" stroke-width="3"/></g>
+          <rect x="0" y="148" width="360" height="14" fill="#F43F5E" opacity="0.7"/><rect x="0" y="162" width="360" height="14" fill="#FACC15" opacity="0.75"/>
+        </svg>`;
+      }
+      if (sc === 'swiss') {
+        // Swiss Alps Matterhorn + Red Alpine Train!
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <polygon points="0,156 105,36 215,156" fill="#64748B"/><polygon points="75,70 105,36 135,70 116,64 105,76 92,64" fill="#FFF"/>
+          <polygon points="150,156 260,26 360,156" fill="#475569"/><polygon points="228,64 260,26 292,64 274,58 260,70 244,58" fill="#FFF"/>
+          <rect x="236" y="136" width="84" height="18" rx="4" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.5"/>
+          <rect x="244" y="140" width="14" height="7" fill="#E0F2FE"/><rect x="264" y="140" width="14" height="7" fill="#E0F2FE"/><rect x="284" y="140" width="14" height="7" fill="#E0F2FE"/>
+        </svg>`;
+      }
+      if (sc === 'colosseum') {
+        // Roman Colosseum Arches!
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <circle cx="305" cy="36" r="15" fill="#FEF08A"/>
+          <path d="M36 156 V70 H210 V96 H324 V156 Z" fill="#E6CCB2" stroke="#7F5539" stroke-width="1.8"/>
+          <path d="M52 156 V132 Q62 122 72 132 V156 M88 156 V132 Q98 122 108 132 V156 M248 156 V132 Q258 122 268 132 V156 M284 156 V132 Q294 122 304 132 V156" fill="#7F5539" opacity="0.5"/>
+          <path d="M52 114 V92 Q62 82 72 92 V114 M88 114 V92 Q98 82 108 92 V114" fill="#7F5539" opacity="0.5"/>
+        </svg>`;
+      }
+      if (sc === 'bullring') {
+        // Spanish Bullring (Plaza de Toros)!
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <circle cx="52" cy="36" r="16" fill="#FDE047"/>
+          <rect x="30" y="74" width="300" height="82" rx="14" fill="#D97757" stroke="#7C2D12" stroke-width="1.8"/>
+          <rect x="30" y="102" width="300" height="10" fill="#FACC15"/>
+          <path d="M50 156 V128 Q62 116 74 128 V156 M94 156 V128 Q106 116 118 128 V156 M242 156 V128 Q254 116 266 128 V156 M286 156 V128 Q298 116 310 128 V156" fill="#7C2D12" opacity="0.55"/>
+        </svg>`;
+      }
+      if (sc === 'paris') {
+        // Paris Eiffel Tower Sparkling Night!
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <circle cx="54" cy="28" r="1.8" fill="#FFF"/><circle cx="300" cy="34" r="12" fill="#FEF9C3"/>
+          <path d="M132 158 Q166 100 176 28 H184 Q194 100 228 158 H206 Q180 128 154 158 Z" fill="#F59E0B" stroke="#FDE68A" stroke-width="1.5"/>
+          <line x1="158" y1="112" x2="202" y2="112" stroke="#FEF08A" stroke-width="3"/>
+          <line x1="168" y1="78" x2="192" y2="78" stroke="#FEF08A" stroke-width="2.5"/>
+          <circle cx="180" cy="24" r="3" fill="#FFF"/>
+        </svg>`;
+      }
+      if (sc === 'nordic') {
+        // Nordic Aurora Glass Igloo!
+        return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+          <path d="M0 44 Q110 8 210 38 Q290 58 360 20 L360 72 Q240 90 140 60 Q60 40 0 72 Z" fill="rgba(52,211,153,0.34)"/>
+          <path d="M0 64 Q130 34 240 64 Q300 78 360 48 L360 88 Q240 100 120 76 Q50 64 0 88 Z" fill="rgba(167,139,250,0.24)"/>
+          <!-- Glowing Glass Igloos in Snow -->
+          <path d="M36 156 C36 112 106 112 106 156 Z" fill="rgba(224,242,254,0.35)" stroke="#7DD3FC" stroke-width="2"/>
+          <circle cx="71" cy="144" r="8" fill="#FDE047" opacity="0.75"/>
+          <path d="M254 156 C254 112 324 112 324 156 Z" fill="rgba(224,242,254,0.35)" stroke="#7DD3FC" stroke-width="2"/>
+          <circle cx="289" cy="144" r="8" fill="#FDE047" opacity="0.75"/>
+        </svg>`;
+      }
+      // Starry Mt. Fuji (Night)
+      return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+        <circle cx="48" cy="28" r="1.8" fill="#FFF"/><circle cx="120" cy="20" r="1.5" fill="#A7F3D0"/><circle cx="304" cy="30" r="12" fill="#FEF9C3"/>
+        <path d="M0 44 Q110 14 210 38 Q290 54 360 24 L360 66 Q240 82 140 56 Q60 40 0 68 Z" fill="rgba(72,240,184,0.22)"/>
+        <!-- Majestic Centered Mt. Fuji -->
+        <path d="M40 158 Q130 118 156 54 L204 54 Q230 118 320 158 Z" fill="#2C4A78" stroke="#1B3254" stroke-width="2"/>
+        <path d="M156 54 L204 54 Q214 78 224 90 L204 82 L190 94 L176 82 L162 94 L142 86 Q150 72 156 54 Z" fill="#F8FAFC"/>
+        <rect x="0" y="156" width="360" height="84" fill="#0F2342" opacity="0.68"/>
+      </svg>`;
+    }
+
+    /* ==================== DISTINCT AGE-EVOLVING DINO + PAJAMA SLEEP MODE ==================== */
+    function renderDinoSVG(stageId, action = null, forModal = false) {
+      const sleeping = !forModal && !action && isSleeping();
+
+      if (state.retro90s && !forModal) {
+        const p = '#1A2418';
+        if (stageId === 1) {
+          // Pixel Egg!
+          return `<svg viewBox="0 0 18 18" shape-rendering="crispEdges" style="width:112px;height:112px;">
+            <rect x="6" y="3" width="6" height="1" fill="${p}"/><rect x="4" y="4" width="2" height="2" fill="${p}"/><rect x="12" y="4" width="2" height="2" fill="${p}"/>
+            <rect x="3" y="6" width="1" height="6" fill="${p}"/><rect x="14" y="6" width="1" height="6" fill="${p}"/>
+            <rect x="4" y="12" width="2" height="2" fill="${p}"/><rect x="12" y="12" width="2" height="2" fill="${p}"/><rect x="6" y="14" width="6" height="1" fill="${p}"/>
+            <rect x="6" y="7" width="2" height="2" fill="${p}"/><rect x="10" y="10" width="2" height="2" fill="${p}"/>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 18 18" shape-rendering="crispEdges" style="width:116px;height:116px;">
+          ${stageId === 11 ? `<rect x="6" y="1" width="6" height="1" fill="${p}"/><rect x="6" y="0" width="1" height="1" fill="${p}"/><rect x="9" y="0" width="1" height="1" fill="${p}"/><rect x="11" y="0" width="1" height="1" fill="${p}"/>` : ''}
+          <rect x="6" y="2" width="6" height="1" fill="${p}"/><rect x="4" y="3" width="2" height="1" fill="${p}"/><rect x="12" y="3" width="2" height="1" fill="${p}"/>
+          <rect x="3" y="4" width="1" height="5" fill="${p}"/><rect x="14" y="4" width="1" height="5" fill="${p}"/>
+          ${sleeping
+            ? `<rect x="6" y="6" width="2" height="1" fill="${p}"/><rect x="11" y="6" width="2" height="1" fill="${p}"/>`
+            : `<rect x="6" y="5" width="2" height="2" fill="${p}"/><rect x="11" y="5" width="2" height="2" fill="${p}"/>`}
+          <rect x="8" y="8" width="2" height="1" fill="${p}"/>
+          <rect x="4" y="9" width="1" height="4" fill="${p}"/><rect x="13" y="9" width="1" height="4" fill="${p}"/><rect x="2" y="10" width="2" height="2" fill="${p}"/>
+          <rect x="5" y="13" width="8" height="1" fill="${p}"/><rect x="5" y="14" width="3" height="2" fill="${p}"/><rect x="10" y="14" width="3" height="2" fill="${p}"/>
+        </svg>`;
+      }
+
+      const dark = '#26382E';
+
+      // STAGE 1 (Day 1-3): Cute Spotted Dino Egg!
+      if (stageId === 1) {
+        return `<svg viewBox="0 0 160 132" style="width:100%;height:100%;overflow:visible;">
+          <ellipse cx="80" cy="116" rx="30" ry="7" fill="#000" opacity="0.14"/>
+          <path d="M80 28 C52 28 44 66 46 92 C48 110 62 116 80 116 C98 116 112 110 114 92 C116 66 108 28 80 28 Z" fill="#FFFDF4" stroke="${dark}" stroke-width="3.2"/>
+          <circle cx="63" cy="56" r="8" fill="#7AD8A4"/><circle cx="97" cy="68" r="10" fill="#7AD8A4"/><circle cx="68" cy="96" r="7" fill="#A7E8C2"/>
+          <circle cx="71" cy="76" r="3.2" fill="${dark}"/><circle cx="89" cy="76" r="3.2" fill="${dark}"/>
+          <ellipse cx="62" cy="82" rx="4.5" ry="2.5" fill="#FB92B2" opacity="0.75"/><ellipse cx="98" cy="82" rx="4.5" ry="2.5" fill="#FB92B2" opacity="0.75"/>
+          <path d="M76 83 Q80 87 84 83" stroke="${dark}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </svg>`;
+      }
+
+      // STAGE 2 (Day 4-5): Baby Hatchling peeking out of cracked egg!
+      if (stageId === 2 && !sleeping) {
+        return `<svg viewBox="0 0 160 132" style="width:100%;height:100%;overflow:visible;">
+          <ellipse cx="80" cy="116" rx="30" ry="7" fill="#000" opacity="0.14"/>
+          <ellipse cx="80" cy="62" rx="26" ry="23" fill="#7BE0A8" stroke="${dark}" stroke-width="3"/>
+          <g class="dino-eye"><circle cx="70" cy="61" r="4.5" fill="${dark}"/><circle cx="68.5" cy="59.5" r="1.6" fill="#FFF"/><circle cx="90" cy="61" r="4.5" fill="${dark}"/><circle cx="88.5" cy="59.5" r="1.6" fill="#FFF"/></g>
+          <ellipse cx="61" cy="67" rx="4.5" ry="2.5" fill="#FB92B2" opacity="0.8"/><ellipse cx="99" cy="67" rx="4.5" ry="2.5" fill="#FB92B2" opacity="0.8"/>
+          <path d="M76 68 Q80 72 84 68" stroke="${dark}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <!-- Bottom Cracked Eggshell -->
+          <path d="M48 80 L58 74 L68 84 L80 74 L92 84 L102 74 L112 80 C112 106 98 116 80 116 C62 116 48 106 48 80 Z" fill="#FFFDF4" stroke="${dark}" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Top Eggshell Hat -->
+          <path d="M58 44 C62 26 98 26 102 44 L92 38 L80 45 L68 38 Z" fill="#FFFDF4" stroke="${dark}" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Baby Milk Bottle -->
+          <g transform="translate(116,88)"><rect x="0" y="6" width="14" height="20" rx="4" fill="#FFF" stroke="${dark}" stroke-width="2"/><rect x="3" y="2" width="8" height="5" rx="2" fill="#93C5FD" stroke="${dark}" stroke-width="1.8"/></g>
+        </svg>`;
+      }
+
+      // STAGES 3–11: Growing Q-Version Chibi Dino (with Pajama Sleep Mode!)
+      const scale = stageId <= 3 ? 0.92 : stageId <= 5 ? 0.98 : stageId === 11 ? 1.07 : 1.02;
+      const bodyCol = stageId === 11 ? '#4EC489' : '#6FD49E';
+      const spikes = stageId >= 4 ? `
+        <polygon points="52,66 43,71 53,76" fill="#F59E0B" stroke="${dark}" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="50,80 41,85 52,90" fill="#F59E0B" stroke="${dark}" stroke-width="2" stroke-linejoin="round"/>
+      ` : '';
+
+      let headAcc = '', bodyAcc = '', sideAcc = '';
+
+      if (sleeping) {
+        // Striped Pastel Pajamas + Nightcap + zZz!
+        headAcc = `<path d="M54 34 Q80 4 110 34 Q82 38 54 34 Z" fill="#818CF8" stroke="${dark}" stroke-width="2.5"/><circle cx="111" cy="32" r="5.5" fill="#FFF"/>`;
+        bodyAcc = `<path d="M56 76 Q80 83 104 76 L104 104 Q80 112 56 104 Z" fill="#A5B4FC" stroke="${dark}" stroke-width="2.4"/>
+          <line x1="60" y1="86" x2="100" y2="86" stroke="#FFF" stroke-width="2.2" opacity="0.85"/>
+          <line x1="58" y1="96" x2="102" y2="96" stroke="#FFF" stroke-width="2.2" opacity="0.85"/>
+          <circle cx="80" cy="83" r="2" fill="#FFF"/><circle cx="80" cy="92" r="2" fill="#FFF"/>`;
+        sideAcc = `<text x="112" y="34" font-size="14" font-weight="900" fill="#818CF8" class="zzz-fx">z</text><text x="122" y="22" font-size="17" font-weight="900" fill="#818CF8" class="zzz-fx" style="animation-delay:0.8s">Z</text>`;
+      } else if (stageId === 3) {
+        headAcc = `<path d="M54 34 Q80 12 106 34 Z" fill="#FACC15" stroke="${dark}" stroke-width="2.5"/><path d="M92 31 L114 33 L102 37 Z" fill="#EAB308" stroke="${dark}" stroke-width="2"/>`;
+        bodyAcc = `<rect x="44" y="78" width="11" height="22" rx="4" fill="#FACC15" stroke="${dark}" stroke-width="2.2"/>`;
+        sideAcc = `<rect x="112" y="88" width="16" height="19" rx="3" fill="#60A5FA" stroke="${dark}" stroke-width="2"/>`;
+      } else if (stageId === 4 || action === 'shoot') {
+        headAcc = `<path d="M53 38 Q80 32 107 38 L106 44 Q80 38 54 44 Z" fill="#EF4444" stroke="${dark}" stroke-width="2"/>`;
+        sideAcc = `<g transform="translate(113,88)"><circle cx="11" cy="11" r="11" fill="#F97316" stroke="${dark}" stroke-width="2.2"/><path d="M2 11 H20 M11 0 V22" stroke="${dark}" stroke-width="1.5"/></g>`;
+      } else if (stageId === 5) {
+        headAcc = `<polygon points="80,10 112,24 80,36 48,24" fill="#1E293B" stroke="${dark}" stroke-width="2.2"/><line x1="108" y1="25" x2="112" y2="39" stroke="#FACC15" stroke-width="2.5"/>`;
+        bodyAcc = `<circle cx="68" cy="54" r="8" fill="rgba(255,255,255,0.25)" stroke="#1E293B" stroke-width="2.4"/><circle cx="92" cy="54" r="8" fill="rgba(255,255,255,0.25)" stroke="#1E293B" stroke-width="2.4"/><line x1="76" y1="54" x2="84" y2="54" stroke="#1E293B" stroke-width="2.4"/>`;
+      } else if (stageId === 6) {
+        bodyAcc = `<polygon points="80,76 75,92 80,98 85,92" fill="#EF4444" stroke="${dark}" stroke-width="1.8"/>`;
+        sideAcc = `<rect x="112" y="88" width="20" height="15" rx="3" fill="#92400E" stroke="${dark}" stroke-width="2"/>`;
+      } else if (stageId === 7) {
+        bodyAcc = `<circle cx="68" cy="54" r="8" fill="rgba(255,255,255,0.2)" stroke="#D97706" stroke-width="2.2"/><circle cx="92" cy="54" r="8" fill="rgba(255,255,255,0.2)" stroke="#D97706" stroke-width="2.2"/><line x1="76" y1="54" x2="84" y2="54" stroke="#D97706" stroke-width="2"/>`;
+        sideAcc = `<g transform="translate(110,90)"><rect x="2" y="0" width="20" height="13" rx="2" fill="#94A3B8" stroke="${dark}" stroke-width="2"/><line x1="0" y1="15" x2="24" y2="15" stroke="${dark}" stroke-width="2.5"/></g>`;
+      } else if (stageId === 8) {
+        headAcc = `<ellipse cx="80" cy="30" rx="30" ry="6" fill="#C9945B" stroke="${dark}" stroke-width="2.3"/><path d="M60 29 Q66 12 80 12 Q94 12 100 29 Z" fill="#D8A770" stroke="${dark}" stroke-width="2.3"/>`;
+        bodyAcc = `<rect x="72" y="79" width="16" height="11" rx="2" fill="#334155" stroke="${dark}" stroke-width="1.8"/><circle cx="80" cy="84.5" r="3" fill="#93C5FD"/>`;
+        sideAcc = `<rect x="113" y="83" width="17" height="22" rx="3" fill="#38BDF8" stroke="${dark}" stroke-width="2"/>`;
+      } else if (stageId === 9) {
+        headAcc = `<ellipse cx="82" cy="24" rx="24" ry="10" fill="#EC4899" stroke="${dark}" stroke-width="2.4"/><line x1="82" y1="14" x2="84" y2="9" stroke="${dark}" stroke-width="2.5"/>`;
+        sideAcc = `<ellipse cx="122" cy="96" rx="12" ry="9" fill="#FDE68A" stroke="${dark}" stroke-width="2"/><circle cx="118" cy="94" r="2.2" fill="#EF4444"/><circle cx="125" cy="93" r="2.2" fill="#3B82F6"/>`;
+      } else if (stageId === 10) {
+        bodyAcc = `<path d="M56 76 Q80 84 104 76 L102 100 Q80 106 58 100 Z" fill="#F59E0B" opacity="0.88" stroke="${dark}" stroke-width="2"/>`;
+        sideAcc = `<g transform="translate(114,85)"><rect x="2" y="12" width="14" height="11" rx="2" fill="#B45309" stroke="${dark}" stroke-width="2"/><circle cx="9" cy="8" r="7" fill="#4ADE80" stroke="${dark}" stroke-width="2"/></g>`;
+      } else if (stageId === 11) {
+        headAcc = `<path d="M64 26 L69 11 L80 20 L91 11 L96 26 Z" fill="#FACC15" stroke="${dark}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="80" cy="18" r="2.5" fill="#EF4444"/>`;
+        bodyAcc = `<path d="M56 74 L40 108 L120 108 L104 74 Z" fill="#EF4444" opacity="0.88" stroke="${dark}" stroke-width="2.2"/>`;
+      }
+
+      let actionProp = '';
+      if (action === 'drink') actionProp = `<g transform="translate(88,68)"><rect x="0" y="6" width="16" height="24" rx="5" fill="#38BDF8" stroke="${dark}" stroke-width="2.2"/><rect x="4" y="1" width="8" height="6" rx="2" fill="#0284C7" stroke="${dark}" stroke-width="1.8"/></g>`;
+      else if (action === 'study') actionProp = `<g transform="translate(50,96)"><rect x="0" y="4" width="60" height="8" rx="3" fill="#B45309" stroke="${dark}" stroke-width="2"/><rect x="18" y="-4" width="24" height="10" rx="2" fill="#FFF" stroke="${dark}" stroke-width="2"/></g><circle cx="80" cy="10" r="8" fill="#FDE047" opacity="0.9"/>`;
+      else if (action === 'reflect') actionProp = `<rect x="67" y="80" width="26" height="20" rx="4" fill="#F472B6" stroke="${dark}" stroke-width="2.2"/><line x1="80" y1="80" x2="80" y2="100" stroke="${dark}" stroke-width="1.8"/>`;
+
+      const eyeSvg = (action === 'meditate' || sleeping)
+        ? `<path d="M63 54 Q68 59 73 54" stroke="${dark}" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M87 54 Q92 59 97 54" stroke="${dark}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
+        : `<g class="dino-eye"><circle cx="68" cy="53" r="5" fill="${dark}"/><circle cx="66.5" cy="51.2" r="1.8" fill="#FFF"/><circle cx="92" cy="53" r="5" fill="${dark}"/><circle cx="90.5" cy="51.2" r="1.8" fill="#FFF"/></g>`;
+
+      return `<svg viewBox="0 0 160 132" style="width:100%;height:100%;overflow:visible;">
+        <g transform="translate(80 78) scale(${scale}) translate(-80 -78)">
+          ${stageId === 11 ? `<circle cx="80" cy="68" r="56" fill="#FDE047" opacity="0.22"/>` : ''}
+          <ellipse cx="80" cy="116" rx="34" ry="7" fill="#000" opacity="0.14"/>
+          ${stageId === 11 && !sleeping ? bodyAcc : ''}
+          <path d="M54 96 Q32 98 30 84 Q42 84 56 84 Z" fill="${bodyCol}" stroke="${dark}" stroke-width="3" stroke-linejoin="round"/>
+          ${spikes}
+          <ellipse cx="80" cy="92" rx="25" ry="20" fill="${bodyCol}" stroke="${dark}" stroke-width="3.2"/>
+          <ellipse cx="80" cy="95" rx="15" ry="13" fill="#FFF6D6"/>
+          <ellipse cx="66" cy="111" rx="9" ry="5.5" fill="${bodyCol}" stroke="${dark}" stroke-width="2.8"/>
+          <ellipse cx="94" cy="111" rx="9" ry="5.5" fill="${bodyCol}" stroke="${dark}" stroke-width="2.8"/>
+          <ellipse cx="80" cy="52" rx="31" ry="27" fill="${bodyCol}" stroke="${dark}" stroke-width="3.2"/>
+          <ellipse cx="58" cy="60" rx="5.5" ry="3.2" fill="#FB92B2" opacity="0.78"/>
+          <ellipse cx="102" cy="60" rx="5.5" ry="3.2" fill="#FB92B2" opacity="0.78"/>
+          ${eyeSvg}
+          <path d="M75 61 Q80 66 85 61" stroke="${dark}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M58 84 Q48 88 55 95" fill="none" stroke="${dark}" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M102 84 Q112 88 105 95" fill="none" stroke="${dark}" stroke-width="3.2" stroke-linecap="round"/>
+          ${stageId !== 11 || sleeping ? bodyAcc : ''}
+          ${headAcc}${sideAcc}${actionProp}
+        </g>
+      </svg>`;
+    }
+
+    /* ==================== HABIT ADD / EDIT / DELETE ==================== */
+    function openHabitModal(id) {
+      editingHabitId = id;
+      const existing = id ? state.tasks.find(t => t.id === id) : null;
+      pickedEmoji = existing ? existing.emoji : '🛌';
+      document.getElementById('habit-modal-title').textContent = existing ? '✏️ 修改目標' : '➕ 新增每日目標';
+      document.getElementById('habit-title-in').value = existing ? existing.title : '';
+      document.getElementById('habit-sub-in').value = existing ? existing.sub : '';
+      renderEmojiPicker();
+      document.getElementById('modal-habit').classList.add('open');
+    }
+
+    function renderEmojiPicker() {
+      document.getElementById('emoji-picker').innerHTML = EMOJI_LIST.map(em =>
+        `<button class="emoji-opt ${pickedEmoji === em ? 'sel' : ''}" onclick="pickedEmoji='${em}';renderEmojiPicker();">${em}</button>`
+      ).join('');
+    }
+
+    function saveHabitModal() {
+      const title = document.getElementById('habit-title-in').value.trim();
+      const sub = document.getElementById('habit-sub-in').value.trim() || '每日 Project 50 目標';
+      if (!title) return showToast('請輸入目標名稱！');
+
+      if (editingHabitId) {
+        const h = state.tasks.find(t => t.id === editingHabitId);
+        if (h) { h.emoji = pickedEmoji; h.title = title; h.sub = sub; }
+      } else {
+        state.tasks.push({ id: 'h_' + Date.now(), type: 'note', emoji: pickedEmoji, title, sub, action: 'reflect' });
+      }
+      saveState(); closeModal('modal-habit'); renderAll();
+      showToast('✨ 目標已儲存！');
+    }
+
+    function removeHabit(id) {
+      state.tasks = state.tasks.filter(t => t.id !== id);
+      saveState(); renderAll();
+      showToast('已移除該目標');
+    }
+
+    /* ==================== ECHO MIRRORING & GAMEPLAY ==================== */
+    function triggerEchoAction(task) {
+      currentAction = task.action || 'reflect';
+      clearTimeout(actionTimer);
+      const wrap = document.getElementById('dino-wrap');
+      const fx = document.getElementById('fx-layer');
+      fx.innerHTML = '';
+
+      wrap.className = 'dino-wrap';
+      if (currentAction === 'drink') wrap.classList.add('anim-gulp');
+      else if (currentAction === 'meditate') wrap.classList.add('anim-levitate');
+      else wrap.classList.add('anim-happy');
+
+      const en = state.lang === 'en';
+      document.getElementById('speech-bubble').textContent = en
+        ? `Awesome! Completed "${task.title}"! +15 Dino Meat 🍖`
+        : `完成「${task.title}」啦！獲得 +15 肉肉 🍖`;
+      wrap.innerHTML = renderDinoSVG(getStage().id, currentAction);
+
+      if (!state.retro90s) {
+        if (currentAction === 'shoot') { const b = document.createElement('span'); b.className = 'ball-fx'; b.textContent = '🏀'; fx.appendChild(b); }
+        [task.emoji, '✨'].forEach((em, i) => {
+          const s = document.createElement('span'); s.className = 'float-fx'; s.textContent = em;
+          s.style.left = `${36 + i * 24}%`; s.style.top = '32%'; fx.appendChild(s);
+        });
+      }
+      actionTimer = setTimeout(() => { currentAction = null; renderHabitat(); }, 3800);
+    }
+
+    function addWater(ml) {
+      const was = !!state.todayDone.water;
+      state.waterMl = Math.max(0, state.waterMl + ml);
+      const now = state.waterMl >= 2500;
+      state.todayDone.water = now;
+      if (!was && now) {
+        state.meat += 15;
+        if (!state.seasonTaskCounts) state.seasonTaskCounts = {};
+        state.seasonTaskCounts.water = (state.seasonTaskCounts.water || 0) + 1;
+        triggerEchoAction(state.tasks.find(t => t.id === 'water') || { title: '飲水', emoji: '💧', action: 'drink' });
+        checkDailyMapAdvance();
+      }
+      saveState(); renderAll();
+    }
+
+    function toggleTask(id) {
+      const task = state.tasks.find(t => t.id === id);
+      if (!task) return;
+      state.todayDone[id] = !state.todayDone[id];
+      if (!state.seasonTaskCounts) state.seasonTaskCounts = {};
+      if (state.todayDone[id]) {
+        state.meat += 15;
+        state.seasonTaskCounts[id] = (state.seasonTaskCounts[id] || 0) + 1;
+        triggerEchoAction(task);
+        checkDailyMapAdvance();
+      } else {
+        state.meat = Math.max(0, state.meat - 15);
+        state.seasonTaskCounts[id] = Math.max(0, (state.seasonTaskCounts[id] || 0) - 1);
+      }
+      saveState(); renderAll();
+    }
+
+    function checkDailyMapAdvance() {
+      const doneN = state.tasks.filter(t => state.todayDone[t.id]).length;
+      if (doneN >= Math.min(3, state.tasks.length) && state.tile < state.day) advanceTile(1);
+    }
+
+    function advanceTile(steps) {
+      const prev = state.tile;
+      state.tile = Math.min(50, state.tile + steps);
+      for (let t = prev + 1; t <= state.tile; t++) {
+        if (t % 5 === 0) {
+          const pool = SOUVENIRS.filter(s => !state.unlockedSouvenirs.includes(s.id));
+          if (pool.length) {
+            const pick = pool[Math.floor(Math.random() * pool.length)];
+            state.unlockedSouvenirs.push(pick.id);
+            openBlindBox(pick);
+          }
+        }
+      }
+    }
+
+    function buySpeedShoes() {
+      if (state.tile >= 50) return showToast('已經抵達終點第 50 格啦！👑');
+      if (state.meat < 25) return showToast('肉肉不足 25 🍖！');
+      state.meat -= 25; advanceTile(1); saveState(); renderAll();
+      showToast(`👟 穿上加速鞋！前進到第 ${state.tile} 格！`);
+    }
+
+    function buyBuilding(id) {
+      const b = BUILDINGS.find(x => x.id === id);
+      if (!b || state.unlockedBuildings.includes(id)) return;
+      if (state.meat < b.cost) return showToast(`還差 ${b.cost - state.meat} 🍖！`);
+      state.meat -= b.cost; state.unlockedBuildings.push(id); saveState(); renderAll();
+      showToast(`🏛️ 成功建造「${state.lang === 'en' ? b.nameEn : b.nameZh}」！`);
+    }
+
+    function devAdvance(delta) {
+      if (state.day >= 50) {
+        openBookletModal(true);
+        return;
+      }
+      const prevDay = state.day;
+      state.day = Math.min(50, state.day + delta);
+      state.todayDone = {}; state.waterMl = 0; state.meat += delta * 20;
+      advanceTile(delta);
+      [7, 14, 21, 28, 35, 42, 50].forEach(mDay => {
+        if (mDay > prevDay && mDay <= state.day) {
+          const pool = POSTCARDS.filter(p => !state.unlockedPostcards.includes(p.id));
+          if (pool.length) {
+            const pick = pool[Math.floor(Math.random() * pool.length)];
+            state.unlockedPostcards.push(pick.id);
+            setTimeout(() => openPostcardModal(pick.id), 350);
+          }
+        }
+      });
+      saveState(); renderAll();
+      if (state.day >= 50) {
+        setTimeout(() => openBookletModal(true), 600);
+      } else {
+        showToast(`Day ${state.day}（${state.lang === 'en' ? `Age ${state.day} · ${getStage().titleEn}` : `${state.day} 歲 · ${getStage().title}`}）`);
+      }
+    }
+
+    function cycleScene() {
+      if (isNight()) state.nightSceneIdx = (state.nightSceneIdx + 1) % NIGHT_SCENES.length;
+      else state.daySceneIdx = (state.daySceneIdx + 1) % DAY_SCENES.length;
+      saveState(); renderAll();
+      showToast(`🌍 切換景點：${getActiveScene().name}`);
+    }
+    function cycleTimeMode() {
+      const m = ['auto', 'day', 'night'];
+      state.timeMode = m[(m.indexOf(state.timeMode) + 1) % 3];
+      saveState(); renderAll();
+    }
+    function toggleRetro() { state.retro90s = !state.retro90s; saveState(); renderAll(); }
+    function toggleLang() {
+      state.lang = state.lang === 'zh' ? 'en' : 'zh';
+      saveState(); renderAll(); nextSpeech();
+      showToast(state.lang === 'en' ? '🌐 Switched to English' : '🌐 已切換為繁體中文');
+    }
+    function togglePajama() {
+      const currentlySleeping = isSleeping();
+      state.pajamaMode = currentlySleeping ? 'off' : 'on';
+      saveState(); renderAll();
+      const en = state.lang === 'en';
+      showToast(state.pajamaMode === 'on'
+        ? (en ? '😴 Pajamas ON!' : '😴 已換上條紋睡衣！')
+        : (en ? '☀️ Back to normal outfit!' : '☀️ 已換回日常裝束！'));
+    }
+
+    /* ==================== WATERCOLOR POSTCARD ILLUSTRATION GENERATOR ==================== */
+    function renderWatercolorPostcardArt(pc) {
+      const en = state.lang === 'en';
+      const place = en ? pc.placeEn : pc.placeZh;
+      const friendName = en ? pc.friendNameEn : pc.friendNameZh;
+      const bgMap = {
+        ck: 'linear-gradient(180deg, #CBE8FF 0%, #FFE5D4 55%, #C8E6C9 100%)',
+        lisbon: 'linear-gradient(180deg, #B8E1FF 0%, #FFF0C2 60%, #FAD4C0 100%)',
+        seville: 'linear-gradient(180deg, #FFE6B3 0%, #F9C6A0 60%, #9BD6F2 100%)',
+        toronto: 'linear-gradient(180deg, #1E355E 0%, #4E6BA6 55%, #8CA7D6 100%)',
+        hallstatt: 'linear-gradient(180deg, #C9E4F7 0%, #E8F4FA 55%, #90C2E7 100%)',
+        windmills: 'linear-gradient(180deg, #CBE8FF 0%, #FFF3C4 58%, #E6D29E 100%)',
+        hk: 'linear-gradient(180deg, #16284C 0%, #3E4E88 55%, #7F72A8 100%)'
+      };
+      const isDarkBg = pc.sc === 'toronto' || pc.sc === 'hk';
+      return `<div class="postcard-art" style="background:${bgMap[pc.sc] || bgMap.ck};">
+        <svg viewBox="0 0 320 156" style="width:100%;height:100%;">
+          <defs>
+            <filter id="wc-soft"><feGaussianBlur stdDeviation="2.5"/></filter>
+          </defs>
+          <!-- Soft Watercolor Washes -->
+          <ellipse cx="65" cy="42" rx="68" ry="26" fill="${isDarkBg ? '#A78BFA' : '#FFF'}" opacity="0.28" filter="url(#wc-soft)"/>
+          <ellipse cx="255" cy="34" rx="72" ry="28" fill="${isDarkBg ? '#38BDF8' : '#FDE68A'}" opacity="0.26" filter="url(#wc-soft)"/>
+          <ellipse cx="160" cy="146" rx="170" ry="34" fill="${isDarkBg ? '#1E3A5F' : '#86C98E'}" opacity="0.55" filter="url(#wc-soft)"/>
+
+          <!-- Scenic Landmark Silhouette in Watercolor -->
+          ${pc.sc === 'ck' ? `<rect x="44" y="34" width="18" height="72" fill="#FDE68A" opacity="0.85"/><polygon points="40,34 53,12 66,34" fill="#2E8B75" opacity="0.85"/><polygon points="18,76 34,58 50,76" fill="#D96B52" opacity="0.85"/><polygon points="64,74 86,54 108,74" fill="#C9563F" opacity="0.85"/>` : ''}
+          ${pc.sc === 'lisbon' ? `<rect x="26" y="44" width="32" height="58" fill="#FBCFE8" opacity="0.85"/><rect x="62" y="38" width="34" height="64" fill="#FEF08A" opacity="0.85"/><rect x="218" y="68" width="54" height="28" rx="5" fill="#FACC15" stroke="#92400E" stroke-width="1.5"/>` : ''}
+          ${pc.sc === 'seville' ? `<rect x="28" y="28" width="18" height="78" fill="#D97757" opacity="0.82"/><rect x="274" y="28" width="18" height="78" fill="#D97757" opacity="0.82"/><rect x="46" y="64" width="228" height="42" fill="#E89A78" opacity="0.72"/>` : ''}
+          ${pc.sc === 'toronto' ? `<polygon points="82,118 87,24 91,24 96,118" fill="#93C5FD" opacity="0.85"/><ellipse cx="89" cy="40" rx="11" ry="4" fill="#E0F2FE"/><circle cx="268" cy="28" r="10" fill="#FEF9C3" opacity="0.9"/>` : ''}
+          ${pc.sc === 'hallstatt' ? `<polygon points="10,114 82,22 154,114" fill="#7D9BB8" opacity="0.78"/><polygon points="175,114 252,28 320,114" fill="#6B8AA8" opacity="0.78"/><polygon points="46,72 54,38 62,72" fill="#334155" opacity="0.85"/>` : ''}
+          ${pc.sc === 'windmills' ? `<g opacity="0.88"><rect x="48" y="48" width="20" height="48" fill="#FFF"/><polygon points="46,48 58,34 70,48" fill="#475569"/><line x1="38" y1="30" x2="78" y2="70" stroke="#78350F" stroke-width="2"/><line x1="78" y1="30" x2="38" y2="70" stroke="#78350F" stroke-width="2"/></g><g opacity="0.88"><rect x="242" y="54" width="18" height="42" fill="#FFF"/><polygon points="240,54 251,42 262,54" fill="#475569"/><line x1="233" y1="38" x2="269" y2="74" stroke="#78350F" stroke-width="2"/><line x1="269" y1="38" x2="233" y2="74" stroke="#78350F" stroke-width="2"/></g>` : ''}
+          ${pc.sc === 'hk' ? `<rect x="42" y="34" width="24" height="82" fill="#3B6296" stroke="#93C5FD" stroke-width="1" opacity="0.85"/><rect x="252" y="28" width="24" height="88" fill="#4772AD" stroke="#BAE6FD" stroke-width="1" opacity="0.85"/><circle cx="160" cy="24" r="2" fill="#FEF08A"/>` : ''}
+
+          <!-- Mochi (Left) & Local Dino Friend (Right) Posing for a Photo! -->
+          <g transform="translate(92, 66)">
+            <ellipse cx="32" cy="54" rx="20" ry="15" fill="#6FD49E" stroke="#26382E" stroke-width="2.2"/>
+            <ellipse cx="32" cy="28" rx="22" ry="19" fill="#6FD49E" stroke="#26382E" stroke-width="2.2"/>
+            <circle cx="24" cy="28" r="3" fill="#26382E"/><circle cx="40" cy="28" r="3" fill="#26382E"/>
+            <ellipse cx="18" cy="33" rx="3.5" ry="2" fill="#FB92B2"/><ellipse cx="46" cy="33" rx="3.5" ry="2" fill="#FB92B2"/>
+            <path d="M29 34 Q32 38 35 34" stroke="#26382E" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(166, 66)">
+            <ellipse cx="32" cy="54" rx="20" ry="15" fill="${pc.friendColor}" stroke="#26382E" stroke-width="2.2"/>
+            <ellipse cx="32" cy="28" rx="22" ry="19" fill="${pc.friendColor}" stroke="#26382E" stroke-width="2.2"/>
+            <circle cx="24" cy="28" r="3" fill="#26382E"/><circle cx="40" cy="28" r="3" fill="#26382E"/>
+            <ellipse cx="18" cy="33" rx="3.5" ry="2" fill="#FB92B2"/><ellipse cx="46" cy="33" rx="3.5" ry="2" fill="#FB92B2"/>
+            <path d="M29 34 Q32 38 35 34" stroke="#26382E" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- Little Camera Flash Sparkle -->
+          <text x="150" y="76" font-size="14">✨</text>
+        </svg>
+        <div style="position:absolute;top:8px;right:8px;background:rgba(255,253,247,0.9);border:1.5px dashed #C8B89C;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:900;color:#5E4B32;">DAY ${pc.day} · AIRMAIL</div>
+        <div style="position:absolute;bottom:6px;left:8px;background:rgba(255,253,247,0.88);padding:2px 8px;border-radius:8px;font-size:10px;font-weight:800;color:#26382E;">📸 ${place} · ${friendName}</div>
+      </div>`;
+    }
+
+    /* ==================== MODALS & RENDERERS ==================== */
+    function openStageModal() {
+      const cur = getStage().id;
+      document.getElementById('stages-grid').innerHTML = LIFE_STAGES.map(s => {
+        const ok = s.id <= cur;
+        return `<div class="card ${ok ? '' : 'silhouette'}" style="text-align:center;padding:10px;">
+          <div style="height:84px;display:flex;align-items:center;justify-content:center;">${renderDinoSVG(s.id, null, true)}</div>
+          <div style="font-size:12px;font-weight:900;margin-top:4px;">${ok ? `${s.icon} ${s.title}` : `🔒 ${s.ageLabel}`}</div>
+          <div style="font-size:10px;color:var(--text-muted);font-weight:700;">${ok ? `${s.ageLabel} · ${s.desc}` : `Day ${s.minDay}`}</div>
+        </div>`;
+      }).join('');
+      document.getElementById('modal-stages').classList.add('open');
+    }
+    function openBlindBox(suv) {
+      const en = state.lang === 'en';
+      const place = en ? suv.placeEn : suv.placeZh;
+      const story = en
+        ? `A special keepsake collected in ${place} during your Project 50 world journey!`
+        : `在「${place}」旅行時珍藏嘅限定環球手信，已陳列喺透明玻璃展示櫃！`;
+      document.getElementById('blindbox-body').innerHTML = `<div style="font-size:52px;animation:boxShake 0.7s;">${suv.emoji}</div><div style="font-size:16px;font-weight:900;margin-top:8px;">${en ? suv.nameEn : suv.nameZh}</div><div style="font-size:11px;font-weight:800;color:var(--accent-dark);margin-top:2px;">📍 ${place}</div><div style="font-size:12px;color:var(--text-muted);margin-top:6px;">${story}</div>`;
+      document.getElementById('modal-blindbox').classList.add('open');
+    }
+    function openPostcardModal(id) {
+      activePostcard = POSTCARDS.find(p => p.id === id);
+      if (!activePostcard) return;
+      pcFlipped = false; renderPostcardBody();
+      document.getElementById('modal-postcard').classList.add('open');
+    }
+    function flipPostcard() { pcFlipped = !pcFlipped; renderPostcardBody(); }
+    function renderPostcardBody() {
+      const pc = activePostcard, en = state.lang === 'en';
+      const place = en ? pc.placeEn : pc.placeZh;
+      const letter = en ? pc.letterEn : pc.letterZh;
+      document.getElementById('pc-modal-title').textContent = `📮 Day ${pc.day} · ${place}`;
+      document.getElementById('pc-modal-content').innerHTML = !pcFlipped
+        ? `<div class="postcard postcard-airmail" onclick="flipPostcard()">${renderWatercolorPostcardArt(pc)}<div style="font-size:11px;color:#6B7A70;text-align:center;font-weight:800;">${en ? '👆 Tap postcard to read the letter on the back' : '👆 點擊水彩明信片翻面閱讀恐龍寫給你的信'}</div></div>`
+        : `<div class="postcard postcard-airmail" onclick="flipPostcard()" style="min-height:185px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #D8CCB8;padding-bottom:6px;margin-bottom:8px;">
+              <span style="font-size:11px;font-weight:900;color:#8B7355;">POSTCARD · ${place}</span>
+              <span style="font-size:16px;border:1.5px solid #D8CCB8;padding:1px 5px;border-radius:4px;">🦖</span>
+            </div>
+            <div style="font-size:13px;line-height:1.65;font-weight:600;color:#2C3A31;">${letter}</div>
+            <div style="text-align:right;font-size:12px;font-weight:900;margin-top:12px;color:#4A6B56;">${en ? '— With love, Mochi 🦖💌' : '—— 愛你的恐龍麻糬 🦖💌'}</div>
+          </div>`;
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = 'none', 2500); }
+    function switchTab(tab) { ['habitat','map','collection'].forEach(k => { document.getElementById(`tab-${k}`).classList.toggle('active', k === tab); document.getElementById(`nav-${k}`).classList.toggle('active', k === tab); }); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    const SPEECHES_ZH = [
+      '點右上角 🌍 可以切換 CK 小鎮、Hallstatt、多倫多同香港夜景！',
+      '點 😴 可以隨時切換條紋睡衣同日常裝束！',
+      '你可以按 ✏️ 修改任何目標，或者按「+ 新增目標」自訂！',
+      '試下按上面 Day +1 / Day +5 睇我由蛋蛋一路長大變身！'
+    ];
+    const SPEECHES_EN = [
+      'Tap 🌍 to switch between CK Town, Hallstatt, Toronto & Hong Kong!',
+      'Tap 😴 anytime to toggle my striped pajamas on or off!',
+      'Tap ✏️ to edit any goal, or "+ Add Goal" to create your own!',
+      'Try Day +1 / +5 above to watch me grow from Egg to Dino King!'
+    ];
+    let spIdx = 0;
+    function nextSpeech() {
+      const en = state.lang === 'en';
+      if (isSleeping()) { document.getElementById('speech-bubble').textContent = en ? 'Cozy in my striped pajamas! Get some rest zZz' : '我已經換好條紋睡衣同睡帽啦，主人早點休息喔 zZz'; return; }
+      const arr = en ? SPEECHES_EN : SPEECHES_ZH;
+      spIdx = (spIdx + 1) % arr.length;
+      document.getElementById('speech-bubble').textContent = arr[spIdx];
+    }
+    function tapDino() { nextSpeech(); }
+
+    function renderHabitat() {
+      const st = getStage(), night = isNight(), sc = getActiveScene(), en = state.lang === 'en';
+      const stTitle = en ? st.titleEn : st.title;
+      const stAge = en ? st.ageLabelEn : st.ageLabel;
+      const scName = en ? sc.nameEn : sc.name;
+
+      document.body.classList.toggle('retro-90s', !!state.retro90s);
+      document.body.classList.toggle('theme-night', !state.retro90s && night);
+
+      document.getElementById('hdr-age').textContent = en ? `Age ${state.day}` : `${state.day} 歲`;
+      document.getElementById('hdr-stage').textContent = stTitle;
+      document.getElementById('hdr-day').textContent = state.day;
+      document.getElementById('hdr-scene-name').textContent = scName;
+      document.getElementById('hdr-meat').textContent = state.meat;
+      document.getElementById('btn-time').textContent = night ? '🌙' : '☀️';
+      document.getElementById('btn-lang').textContent = en ? '繁中' : 'EN';
+      document.getElementById('btn-retro').textContent = state.retro90s ? (en ? 'Color' : '彩色') : '90s';
+      document.getElementById('btn-pajama').style.opacity = isSleeping() ? '1' : '0.75';
+      document.getElementById('stage-pill').textContent = `${st.icon} ${stAge}｜${stTitle}`;
+      document.getElementById('scene-pill').textContent = `🌍 ${scName}`;
+
+      const devBtns = document.querySelectorAll('.dev-btn');
+      if (devBtns[2]) devBtns[2].textContent = en ? 'Stages' : '圖鑑';
+
+      document.querySelector('#nav-habitat span:last-child').textContent = en ? 'Habitat' : '主畫面棲息地';
+      document.querySelector('#nav-map span:last-child').textContent = en ? '50-Tile Map' : '50格世界地圖';
+      document.querySelector('#nav-collection span:last-child').textContent = en ? 'Collection' : '建築與紀念品';
+
+      document.getElementById('scenery-layer').innerHTML = renderScenerySVG();
+      document.getElementById('habitat-buildings').innerHTML = state.unlockedBuildings.map(id => {
+        if (id === 'studio') return `<svg viewBox="0 0 40 36" style="width:36px;height:32px;"><rect x="6" y="14" width="28" height="20" rx="2" fill="#FFF7ED" stroke="#78350F" stroke-width="1.8"/><polygon points="3,15 20,3 37,15" fill="#D97757" stroke="#78350F" stroke-width="1.6"/><rect x="15" y="22" width="10" height="12" rx="1.5" fill="#92400E"/><circle cx="29" cy="20" r="3" fill="#93C5FD" stroke="#78350F" stroke-width="1.2"/></svg>`;
+        if (id === 'monument') return `<svg viewBox="0 0 34 38" style="width:30px;height:34px;"><rect x="6" y="30" width="22" height="6" rx="1.5" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/><polygon points="12,30 17,6 22,30" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/><circle cx="17" cy="14" r="4" fill="#38BDF8" stroke="#0369A1" stroke-width="1.2"/></svg>`;
+        if (id === 'cafe') return `<svg viewBox="0 0 42 36" style="width:38px;height:32px;"><rect x="6" y="14" width="30" height="20" rx="2" fill="#FEF3C7" stroke="#78350F" stroke-width="1.6"/><path d="M4 14 L8 6 H34 L38 14 Z" fill="#EF4444" stroke="#78350F" stroke-width="1.5"/><line x1="14" y1="6" x2="14" y2="14" stroke="#FFF" stroke-width="2.5"/><line x1="26" y1="6" x2="26" y2="14" stroke="#FFF" stroke-width="2.5"/><rect x="13" y="20" width="16" height="8" rx="1.5" fill="#BAE6FD" stroke="#78350F" stroke-width="1.2"/></svg>`;
+        if (id === 'igloo') return `<svg viewBox="0 0 42 32" style="width:38px;height:30px;"><path d="M4 28 C4 10 38 10 38 28 Z" fill="rgba(224,242,254,0.85)" stroke="#3B82F6" stroke-width="1.8"/><path d="M12 28 C12 16 30 16 30 28" fill="none" stroke="#93C5FD" stroke-width="1.4"/><circle cx="21" cy="18" r="2.2" fill="#FDE047"/></svg>`;
+        return '';
+      }).join('');
+
+      if (!currentAction) {
+        const wrap = document.getElementById('dino-wrap');
+        wrap.className = `dino-wrap ${st.id === 1 ? 'anim-wobble' : 'anim-breathe'}`;
+        wrap.innerHTML = renderDinoSVG(st.id, null);
+        document.getElementById('dino-action-label').textContent = isSleeping()
+          ? (en ? 'Mochi · Striped Pajamas zZz' : '麻糬 · 著住條紋睡衣 zZz')
+          : (en ? `Mochi · Age ${state.day} ${stTitle}` : `麻糬 · ${state.day} 歲 ${stTitle}`);
+      }
+
+      const defaultEnMap = {
+        water: ['Hydration (2,500ml)', 'Sip water to stay energized'],
+        exercise: ['Daily Exercise', 'Basketball shooting or workout'],
+        think: ['Reading / Think Again', 'Read & question assumptions'],
+        mindful: ['Mindfulness', 'Breathe & calm your mind'],
+        reflect: ['Evening Reflection', 'Write 1-line win or insight']
+      };
+
+      document.getElementById('tasks-list').innerHTML = state.tasks.map(t => {
+        const done = !!state.todayDone[t.id];
+        const tTitle = (en && defaultEnMap[t.id] && t.title.match(/[\u4e00-\u9fff]/)) ? defaultEnMap[t.id][0] : t.title;
+        const tSub = (en && defaultEnMap[t.id] && t.sub.match(/[\u4e00-\u9fff]/)) ? defaultEnMap[t.id][1] : t.sub;
+        const editBtns = `<button class="icon-sm" onclick="openHabitModal('${t.id}')" title="Edit">✏️</button><button class="icon-sm" onclick="removeHabit('${t.id}')" title="Remove">✕</button>`;
+        if (t.type === 'water') {
+          const pct = Math.min(100, Math.round((state.waterMl / 2500) * 100));
+          return `<div class="card ${done ? 'done' : ''}"><div class="habit-top"><div class="habit-left"><div class="habit-icon">${t.emoji}</div><div style="min-width:0;"><div class="habit-title">${tTitle}</div><div class="habit-sub">${state.waterMl} / 2,500 ml</div></div></div><div style="display:flex;gap:4px;align-items:center;"><span class="pill">${done ? '✓' : pct + '%'}</span>${editBtns}</div></div><div class="pbar" style="margin:8px 0;"><div class="pbar-fill" style="width:${pct}%"></div></div><div style="display:flex;gap:6px;"><button class="btn" style="flex:1;" onclick="addWater(250)">+250ml</button><button class="btn" style="flex:1;" onclick="addWater(500)">+500ml</button><button class="btn" onclick="addWater(-250)">-250</button></div></div>`;
+        }
+        return `<div class="card ${done ? 'done' : ''}"><div class="habit-top"><button class="habit-left" onclick="toggleTask('${t.id}')"><div class="habit-icon">${t.emoji}</div><div style="min-width:0;"><div class="habit-title">${tTitle}</div><div class="habit-sub">${tSub}</div></div></button><div style="display:flex;gap:4px;align-items:center;flex-shrink:0;"><button class="btn ${done ? 'btn-primary' : ''}" onclick="toggleTask('${t.id}')">${done ? '✓' : (en ? 'Done' : '打卡')}</button>${editBtns}</div></div>${t.type === 'note' ? `<input class="text-input" placeholder="${en ? 'Quick note...' : '寫一句今天的記錄...'}" value="${(state.notes[t.id] || '').replace(/"/g, '&quot;')}" oninput="state.notes['${t.id}']=this.value;saveState();" />` : ''}</div>`;
+      }).join('');
+    }
+
+    function openBookletModal(isGraduationPrompt = false) {
+      const en = state.lang === 'en';
+      const booklets = state.booklets || [];
+      const atDay50 = state.day >= 50 || isGraduationPrompt;
+      document.getElementById('booklet-modal-title').textContent = atDay50
+        ? (en ? '🎉 Day 50 Complete! Start New Project 50?' : '🎉 恭喜完成 50 日！要開始新一輪 Project 50 嗎？')
+        : (en ? '📘 Project 50 Memory Booklets' : '📘 Project 50 歷代紀念小冊子');
+
+      let html = `<div class="card" style="background:var(--pill-bg);">
+        <div style="font-size:13px;font-weight:900;">${
+          atDay50
+            ? (en ? `👑 Season ${state.season || 1} Complete! (50/50 Days)` : `👑 第 ${state.season || 1} 季 50 日圓滿達成！`)
+            : (en ? `🌱 Current Season ${state.season || 1} (Day ${state.day}/50)` : `🌱 進行中：第 ${state.season || 1} 季（Day ${state.day}/50）`)
+        }</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:6px;line-height:1.55;">
+          ${en
+            ? 'All of your 50-day records, watercolor postcards, and global souvenirs will be safely archived inside this Memory Booklet so you can revisit them anytime. Would you like to start a brand-new Project 50?'
+            : '你呢 50 日嘅所有紀錄、水彩明信片同環球手信，都會完整保存喺《紀念小冊子》入面，隨時可以翻開重溫。要唔要重新展開新一輪 Project 50？'}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px;">
+          <button class="btn btn-primary" style="width:100%;padding:10px;" onclick="startNewSeason()">
+            ${en ? `🚀 Yes! Start Season ${(state.season || 1) + 1}` : `🚀 開始第 ${(state.season || 1) + 1} 季 Project 50`}
+          </button>
+          ${atDay50 ? `<button class="btn" style="width:100%;" onclick="closeModal('modal-booklet')">${en ? 'Stay on Day 50 for now' : '先留喺 Day 50 逛逛'}</button>` : ''}
+        </div>
+      </div>`;
+
+      if (booklets.length === 0) {
+        html += `<div style="text-align:center;font-size:12px;color:var(--text-muted);padding:10px;">${en ? 'No archived booklets yet.' : '暫未有已封存嘅歷代小冊子。'}</div>`;
+      } else {
+        html += booklets.map((b, idx) => `<button class="card" style="text-align:left;cursor:pointer;width:100%;" onclick="openBookletDetail(${idx})">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <b style="font-size:13px;">📘 ${en ? `Season ${b.season} · Open Report →` : `第 ${b.season} 季小冊子 · 點擊翻閱 →`}</b>
+            <span class="pill">Day ${b.days}/50</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">
+            🎯 ${(b.tasks || []).length} ${en ? 'Goals' : '個目標'} · 📮 ${b.postcards.length} ${en ? 'Postcards' : '張明信片'} · 🪟 ${b.souvenirs.length} ${en ? 'Souvenirs' : '件手信'}
+          </div>
+        </button>`).join('');
+      }
+      document.getElementById('booklet-body').innerHTML = html;
+      document.getElementById('modal-booklet').classList.add('open');
+    }
+
+    function openBookletDetail(idx) {
+      const b = (state.booklets || [])[idx];
+      if (!b) return;
+      const en = state.lang === 'en';
+      document.getElementById('booklet-modal-title').textContent = en ? `📘 Season ${b.season} Report` : `📘 第 ${b.season} 季紀念小冊子`;
+
+      const tasks = b.tasks && b.tasks.length ? b.tasks : state.tasks;
+      const counts = b.taskCounts || {};
+      const goalRows = tasks.map(t => {
+        const c = counts[t.id] || 0;
+        const badge = c >= 10
+          ? `<span class="pill" style="background:#DFF5E8;color:#1E6340;">✅ ${c} ${en ? 'times · Strong!' : '次 · 做得好好'}</span>`
+          : c > 0
+            ? `<span class="pill">🌱 ${c} ${en ? 'times' : '次'}</span>`
+            : `<span class="pill" style="opacity:0.75;">💪 ${en ? 'Needs focus' : '下季加強'}</span>`;
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--pill-border);gap:6px;">
+          <span style="font-size:12px;font-weight:800;">${t.emoji} ${t.title}</span>
+          ${badge}
+        </div>`;
+      }).join('');
+
+      document.getElementById('booklet-body').innerHTML = `
+        <button class="btn" style="align-self:flex-start;" onclick="openBookletModal(false)">← ${en ? 'Back to Booklets' : '返回小冊子列表'}</button>
+        <div class="card">
+          <div style="font-size:13px;font-weight:900;margin-bottom:6px;">🎯 ${en ? 'Project 50 Goals & Review' : '當時定下嘅 Project 50 目標與表現回顧'}</div>
+          ${goalRows}
+        </div>
+        <div class="card">
+          <div style="font-size:12px;font-weight:900;margin-bottom:4px;">📮 ${en ? `Postcards Earned (${b.postcards.length})` : `收集到嘅明信片（${b.postcards.length} 張）`}</div>
+          <div style="font-size:11px;color:var(--text-muted);line-height:1.5;">
+            ${b.postcards.length ? b.postcards.map(id => { const p = POSTCARDS.find(x => x.id === id); return p ? (en ? p.placeEn : p.placeZh) : ''; }).filter(Boolean).join(' · ') : (en ? 'None yet' : '暫無')}
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:12px;font-weight:900;margin-bottom:4px;">🪟 ${en ? `Souvenirs Collected (${b.souvenirs.length})` : `收集到嘅環球手信（${b.souvenirs.length} 件）`}</div>
+          <div style="font-size:11px;color:var(--text-muted);line-height:1.5;">
+            ${b.souvenirs.length ? b.souvenirs.map(id => { const s = SOUVENIRS.find(x => x.id === id); return s ? `${s.emoji} ${en ? s.nameEn : s.nameZh}` : ''; }).filter(Boolean).join(' · ') : (en ? 'None yet' : '暫無')}
+          </div>
+        </div>
+      `;
+    }
+
+    function startNewSeason() {
+      if (!state.booklets) state.booklets = [];
+      state.booklets.unshift({
+        season: state.season || 1,
+        days: state.day,
+        tasks: state.tasks.map(t => ({ id: t.id, emoji: t.emoji, title: t.title })),
+        taskCounts: { ...(state.seasonTaskCounts || {}) },
+        postcards: [...state.unlockedPostcards],
+        souvenirs: [...state.unlockedSouvenirs]
+      });
+      state.season = (state.season || 1) + 1;
+      state.day = 1;
+      state.tile = 1;
+      state.todayDone = {};
+      state.seasonTaskCounts = {};
+      state.waterMl = 0;
+      saveState();
+      closeModal('modal-booklet');
+      renderAll();
+      const en = state.lang === 'en';
+      document.getElementById('speech-bubble').textContent = en
+        ? 'Your 50-year-old Dino King packed its backpack and went off to travel the world! A brand-new egg is here for your next Project 50! 🌍🥚'
+        : '你隻 50 歲嘅恐龍王已經揹起背囊去環遊世界探險啦！佢留低咗一隻全新嘅恐龍蛋陪你展開新一輪 Project 50 🌍🥚';
+      showToast(en
+        ? `🌍 Season ${state.season} started! Your previous dino went to travel the world!`
+        : `🌍 第 ${state.season} 季展開！上隻恐龍已經出發環遊世界啦！`);
+    }
+
+    function renderWorldMap() {
+      const en = state.lang === 'en';
+      let html = '';
+      MAP_ZONES.forEach(z => {
+        html += `<div class="zone-banner">${en ? z.nameEn : z.nameZh}</div>`;
+        for (let start = z.from; start <= z.to; start += 5) {
+          let row = [start, start + 1, start + 2, start + 3, start + 4];
+          if (((start - 1) / 5) % 2 === 1) row.reverse();
+          html += `<div class="map-row">${row.map(n => {
+            const isCur = n === state.tile, passed = n < state.tile, isChest = n % 5 === 0;
+            const icon = isCur ? '🦖' : isChest ? (passed ? '✨' : '🎁') : (passed ? '🦕' : '·');
+            return `<div class="tile ${passed ? 'passed' : ''} ${isChest ? 'chest' : ''} ${isCur ? 'current' : ''}"><span style="font-size:16px;">${icon}</span><span>${n}</span></div>`;
+          }).join('')}</div>`;
+        }
+      });
+      document.getElementById('world-map-container').innerHTML = html;
+    }
+
+    function renderCollection() {
+      const en = state.lang === 'en';
+      document.getElementById('lbl-tasks-title').textContent = en ? '✨ Today’s Project 50 Goals' : '✨ 今日 Project 50 目標';
+      document.getElementById('lbl-tasks-sub').textContent = en ? '+15 🍖 each · Tap ✏️ to edit or ✕ to remove' : '+15 🍖/項 · 按 ✏️ 修改或 ✕ 移除';
+      document.getElementById('btn-add-task').textContent = en ? '+ Add Goal' : '+ 新增目標';
+      document.getElementById('lbl-map-title').textContent = en ? '🗺️ 50-Tile World Tour Map' : '🗺️ 50 格環遊世界大富翁';
+      document.getElementById('lbl-map-sub').textContent = en ? 'Advance 1 tile/day · Blind Box every 5 tiles 🎁' : '完成打卡前進 1 格 · 每 5 格開人生盲盒 🎁';
+      document.getElementById('btn-speed-shoes').innerHTML = en ? '👟 Speed Shoes<br><span style="font-size:10px;">25 🍖 (+1 tile)</span>' : '👟 加速鞋<br><span style="font-size:10px;">25 🍖 (+1格)</span>';
+      document.getElementById('lbl-booklet-title').innerHTML = en ? `📘 Project 50 Memory Booklet (Season <span id="season-num">${state.season || 1}</span>)` : `📘 Project 50 紀念小冊子（第 <span id="season-num">${state.season || 1}</span> 季）`;
+      document.getElementById('lbl-booklet-sub').textContent = en ? 'At Age 50 your dino becomes a Mentor & archives your journey!' : '50 歲後恐龍成為旅人導師，可隨時重溫小冊子並開啟新一季！';
+      document.getElementById('btn-open-booklet').textContent = en ? '📘 Booklet' : '📘 小冊子';
+      document.getElementById('lbl-buildings-title').textContent = en ? '🏛️ Dream Habitat Buildings' : '🏛️ 夢想家園建設（永久出現在主畫面）';
+      document.getElementById('lbl-postcards-title').textContent = en ? '📮 50 World Travel Postcards' : '📮 50 張環球旅行明信片';
+      document.getElementById('lbl-souvenirs-title').textContent = en ? '🪟 50 Global Souvenirs Glass Cabinet' : '🪟 50 件環球手信透明玻璃展示櫃';
+
+      document.getElementById('shop-meat').textContent = state.meat;
+      document.getElementById('buildings-grid').innerHTML = BUILDINGS.map(b => {
+        const ok = state.unlockedBuildings.includes(b.id);
+        return `<div class="card" style="padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;"><div style="font-size:26px;">${b.emoji}</div><div><div style="font-size:12px;font-weight:900;">${en ? b.nameEn : b.nameZh}</div><div style="font-size:10px;color:var(--text-muted);">${en ? b.descEn : b.descZh}</div></div><button class="btn ${ok ? 'btn-primary' : ''}" onclick="buyBuilding('${b.id}')">${ok ? (en ? '✓ Built' : '✓ 已建在主畫面') : `${en ? 'Build' : '建造'} · ${b.cost} 🍖`}</button></div>`;
+      }).join('');
+
+      document.getElementById('postcard-count').textContent = `${state.unlockedPostcards.length}/50`;
+      document.getElementById('postcards-grid').innerHTML = POSTCARDS.map(pc => {
+        const ok = state.unlockedPostcards.includes(pc.id);
+        const place = en ? pc.placeEn : pc.placeZh;
+        return `<button class="card" style="padding:9px;text-align:left;cursor:pointer;opacity:${ok ? 1 : 0.5};" onclick="${ok ? `openPostcardModal(${pc.id})` : `showToast('#${pc.id} ${place} 📮')`}"><div style="font-size:18px;">${ok ? '📮' : '🔒'}</div><div style="font-size:11px;font-weight:900;margin-top:2px;">#${pc.id} · ${place}</div></button>`;
+      }).join('');
+
+      // Transparent Glass Display Cabinet with 25 Layered Glass Shelves (50 Global Souvenirs!)
+      document.getElementById('souvenir-count').textContent = `${state.unlockedSouvenirs.length}/50`;
+      let shelvesHtml = '';
+      for (let i = 0; i < SOUVENIRS.length; i += 2) {
+        const pair = SOUVENIRS.slice(i, i + 2);
+        shelvesHtml += `<div class="glass-shelf-row">${pair.map(s => {
+          const ok = state.unlockedSouvenirs.includes(s.id);
+          const nm = en ? s.nameEn : s.nameZh;
+          const pl = en ? s.placeEn : s.placeZh;
+          return `<div class="shelf-item" style="opacity:${ok ? 1 : 0.45};" onclick="${ok ? `openBlindBox(SOUVENIRS.find(x=>x.id===${s.id}))` : ''}">
+            <div style="font-size:26px;line-height:1.1;">${ok ? s.emoji : '❓'}</div>
+            <div style="font-size:11px;font-weight:900;margin-top:4px;">${ok ? nm : `#${s.id}`}</div>
+            <div style="font-size:10px;color:var(--text-muted);font-weight:700;">${ok ? pl : (en ? 'Blind Box' : '環球盲盒')}</div>
+          </div>`;
+        }).join('')}</div>`;
+      }
+      document.getElementById('souvenirs-grid').innerHTML = shelvesHtml;
+    }
+
+    function renderAll() { renderHabitat(); renderWorldMap(); renderCollection(); }
+    renderGen1Icons();
+    renderAll();
+  </script>
+</body>
+</html>
