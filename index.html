@@ -8,80 +8,82 @@
   <title>恐龍人生 50 · Dino-Gotchi World</title>
   <style>
     :root {
-      --bg-outer: #E7F0EA;
-      --shell-bg: linear-gradient(180deg, #FFFDF7 0%, #F3FAF5 100%);
-      --shell-border: #DDD4C1;
-      --bar-bg: rgba(255, 253, 247, 0.95);
-      --bar-border: #E5DCC8;
-      --card-bg: #FFFFFF;
-      --card-border: #E5DCC6;
-      --card-shadow: #EFE7D4;
-      --card-done-bg: #EDFAF2;
-      --card-done-border: #6FCF9E;
-      --text-main: #24352B;
-      --text-muted: #687A6E;
-      --pill-bg: #F4EDE0;
-      --pill-border: #DED2BC;
-      --pill-text: #44574A;
-      --input-bg: #FAF7F0;
-      --accent: #45A675;
-      --accent-dark: #2F855A;
-      --bezel-bg: linear-gradient(180deg, #F5EBDA 0%, #EADBC0 100%);
-      --bezel-border: #D5C3A3;
+      /* Classic Game Boy DMG-01 Warm Grey Shell */
+      --bg-outer: #2B2E36;
+      --shell-bg: linear-gradient(180deg, #DBD8CE 0%, #CBC7BA 100%);
+      --shell-border: #9E9A8E;
+      --bar-bg: rgba(214, 211, 200, 0.96);
+      --bar-border: #A8A498;
+      --card-bg: #F3F1E8;
+      --card-border: #3B3E45;
+      --card-shadow: #9C988C;
+      --card-done-bg: #DCF2E1;
+      --card-done-border: #2E7D52;
+      --text-main: #22252A;
+      --text-muted: #5C6068;
+      --pill-bg: #E6E3D8;
+      --pill-border: #3B3E45;
+      --pill-text: #22252A;
+      --input-bg: #FAF9F2;
+      --accent: #8B2252; /* Classic Game Boy Magenta */
+      --accent-dark: #631538;
+      --bezel-bg: #545863; /* Iconic Dark Grey Screen Lens */
+      --bezel-border: #343740;
       --screen-bg: linear-gradient(180deg, #7CCBFF 0%, #CBEFFF 58%, #B2E39A 58%, #8FCC72 100%);
-      --screen-border: #C2B092;
-      --modal-bg: #FFFDF7;
+      --screen-border: #22252A;
+      --modal-bg: #ECE9DF;
     }
 
     body.theme-night {
-      --bg-outer: #0B1426;
-      --shell-bg: linear-gradient(180deg, #0D1A34 0%, #14274D 45%, #0F1F3D 100%);
-      --shell-border: rgba(138, 198, 255, 0.18);
-      --bar-bg: rgba(12, 24, 48, 0.95);
-      --bar-border: #264070;
-      --card-bg: rgba(22, 39, 74, 0.9);
-      --card-border: rgba(130, 178, 232, 0.28);
-      --card-shadow: rgba(6, 12, 26, 0.5);
-      --card-done-bg: rgba(20, 68, 60, 0.9);
+      /* Atomic Purple / Midnight Game Boy Color Shell */
+      --bg-outer: #0B0E1A;
+      --shell-bg: linear-gradient(180deg, #1E243B 0%, #15192B 100%);
+      --shell-border: #3B446B;
+      --bar-bg: rgba(26, 31, 52, 0.96);
+      --bar-border: #3B446B;
+      --card-bg: rgba(34, 42, 72, 0.92);
+      --card-border: #6474A8;
+      --card-shadow: #0D101D;
+      --card-done-bg: rgba(24, 68, 58, 0.92);
       --card-done-border: #5CE1A8;
       --text-main: #EBF4FF;
-      --text-muted: #93B3E0;
-      --pill-bg: #1A2F58;
-      --pill-border: #3D609C;
-      --pill-text: #DCEBFF;
-      --input-bg: #0E1C38;
-      --accent: #5CE1A8;
-      --accent-dark: #38B884;
-      --bezel-bg: linear-gradient(180deg, #243C6E 0%, #192C52 100%);
-      --bezel-border: #4A6BA8;
+      --text-muted: #9BAED4;
+      --pill-bg: #273052;
+      --pill-border: #5D6FA3;
+      --pill-text: #E2ECFF;
+      --input-bg: #151B30;
+      --accent: #C03978;
+      --accent-dark: #8E2456;
+      --bezel-bg: #2A2E3D;
+      --bezel-border: #4A526E;
       --screen-bg: linear-gradient(180deg, #071026 0%, #12264F 54%, #1A3A63 62%, #182C4C 62%, #101E36 100%);
-      --screen-border: #3C5A91;
-      --modal-bg: #132447;
+      --screen-border: #121624;
+      --modal-bg: #1E243B;
     }
 
     body.retro-90s {
-      --bg-outer: #98A386;
-      --shell-bg: #D6DEC6;
-      --shell-border: #5C664A;
-      --bar-bg: #CBD4B7;
-      --bar-border: #4A543B;
+      --bg-outer: #2B2E36;
+      --shell-bg: #D5D2C6;
+      --shell-border: #7A786E;
+      --bar-bg: #CBC7BA;
+      --bar-border: #4A4D46;
       --card-bg: #C4CEAE;
-      --card-border: #243020;
-      --card-shadow: #243020;
+      --card-border: #1A2418;
+      --card-shadow: #1A2418;
       --card-done-bg: #B0BD95;
       --card-done-border: #1A2418;
       --text-main: #1A2418;
       --text-muted: #3A4935;
       --pill-bg: #B5C09B;
-      --pill-border: #243020;
+      --pill-border: #1A2418;
       --pill-text: #1A2418;
       --input-bg: #D5DEC0;
-      --accent: #243020;
-      --accent-dark: #1A2418;
-      --bezel-bg: #4B6FA8;
-      --bezel-border: #1E3254;
-      --screen-bg: #B9C7A3;
-      --screen-border: #202B1D;
+      --accent: #8B2252;
+      --accent-dark: #5C1435;
+      --bezel-bg: #545863;
+      --bezel-border: #2B2E35;
+      --screen-bg: #9BBC0F; /* Classic Olive DMG-01 LCD Green! */
+      --screen-border: #0F380F;
       --modal-bg: #D2DAC0;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
     }
@@ -90,39 +92,40 @@
     html, body {
       margin: 0; padding: 0;
       background: var(--bg-outer); color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+      font-family: ui-monospace, "SF Mono", "PingFang TC", "Noto Sans TC", Menlo, Consolas, monospace;
       overscroll-behavior-y: none;
     }
 
     .phone-shell {
       max-width: 430px; min-height: 100dvh; margin: 0 auto;
       background: var(--shell-bg);
-      border-left: 1px solid var(--shell-border);
-      border-right: 1px solid var(--shell-border);
+      border-left: 3px solid var(--shell-border);
+      border-right: 3px solid var(--shell-border);
       display: flex; flex-direction: column; position: relative;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.08), 0 14px 44px rgba(0,0,0,0.45);
     }
 
     /* Header */
     .top-bar {
       position: sticky; top: 0; z-index: 30;
-      background: var(--bar-bg); border-bottom: 2px solid var(--bar-border);
+      background: var(--bar-bg); border-bottom: 3px solid var(--bar-border);
       padding: 8px 12px; display: flex; flex-direction: column; gap: 6px;
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
     }
     .top-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
     .pill {
       display: inline-flex; align-items: center; gap: 3px;
-      background: var(--pill-bg); border: 1.5px solid var(--pill-border);
-      color: var(--pill-text); border-radius: 999px;
-      padding: 4px 8px; font-size: 11px; font-weight: 800;
+      background: var(--pill-bg); border: 2px solid var(--pill-border);
+      color: var(--pill-text); border-radius: 6px;
+      padding: 3px 7px; font-size: 11px; font-weight: 800;
       cursor: pointer; user-select: none;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
     }
-    .pill:active { transform: translateY(1px); }
+    .pill:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 rgba(0,0,0,0.2); }
     .dev-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 10px; }
     .dev-btn {
-      background: var(--pill-bg); border: 1px dashed var(--pill-border);
-      color: var(--text-muted); border-radius: 8px; padding: 2px 6px;
+      background: var(--pill-bg); border: 1.5px solid var(--pill-border);
+      color: var(--text-main); border-radius: 4px; padding: 2px 6px;
       font-size: 10px; font-weight: 800; cursor: pointer;
     }
 
@@ -132,31 +135,98 @@
 
     .card {
       background: var(--card-bg); border: 2px solid var(--card-border);
-      border-radius: 18px; padding: 12px;
-      box-shadow: 0 3px 0 var(--card-shadow);
+      border-radius: 8px; padding: 12px;
+      box-shadow: 3px 3px 0 var(--card-shadow);
     }
     .card.done { background: var(--card-done-bg); border-color: var(--card-done-border); }
-    body.retro-90s .card { border-radius: 6px; box-shadow: 3px 3px 0 var(--card-shadow); }
 
-    /* Tamagotchi Console */
+    /* Game Boy Dark Grey Screen Lens */
     .tama-bezel {
       background: var(--bezel-bg); border: 3px solid var(--bezel-border);
-      border-radius: 26px; padding: 11px;
-      box-shadow: 0 5px 0 rgba(0,0,0,0.16);
+      border-radius: 14px 14px 40px 14px;
+      padding: 10px 14px 12px 24px;
+      position: relative;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.35), 4px 4px 0 rgba(0,0,0,0.22);
     }
-    body.retro-90s .tama-bezel { border-radius: 18px; }
+    .gb-lens-top {
+      display: flex; align-items: center; gap: 6px; margin-bottom: 6px;
+      font-size: 8px; font-weight: 900; letter-spacing: 0.6px; color: #C8CCD4;
+    }
+    .gb-stripe {
+      flex: 1; height: 5px;
+      border-top: 2px solid #8B2252;
+      border-bottom: 2px solid #2A3B8F;
+    }
+    .gb-battery {
+      position: absolute; left: 6px; top: 44%;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .gb-led {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #FF2E2E; box-shadow: 0 0 6px #FF2E2E;
+    }
+    .gb-bat-txt { font-size: 6px; font-weight: 900; color: #C8CCD4; writing-mode: vertical-rl; letter-spacing: 0.5px; }
+
     .tama-screen {
-      position: relative; border-radius: 18px; border: 3px solid var(--screen-border);
-      background: var(--screen-bg); min-height: 282px; overflow: hidden;
+      position: relative; border-radius: 6px; border: 3px solid var(--screen-border);
+      background: var(--screen-bg); min-height: 268px; overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between; padding: 10px;
+      box-shadow: inset 0 3px 8px rgba(0,0,0,0.28);
     }
     body.retro-90s .tama-screen {
-      border-radius: 6px;
       background-image:
-        linear-gradient(rgba(26,36,24,0.09) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(26,36,24,0.09) 1px, transparent 1px);
+        linear-gradient(rgba(15,56,15,0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,56,15,0.12) 1px, transparent 1px);
       background-size: 4px 4px;
     }
+
+    /* Interactive Game Boy Controls Deck below screen */
+    .gb-controls {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 6px 2px; gap: 8px;
+    }
+    .gb-dpad {
+      position: relative; width: 68px; height: 68px; flex-shrink: 0;
+    }
+    .gb-dpad-btn {
+      position: absolute; background: #262930; border: 1.5px solid #14161A;
+      color: #9CA3AF; font-size: 9px; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    }
+    .gb-dpad-btn:active { background: #14161A; }
+    .gb-up { top: 0; left: 22px; width: 24px; height: 24px; border-radius: 4px 4px 0 0; }
+    .gb-dn { bottom: 0; left: 22px; width: 24px; height: 24px; border-radius: 0 0 4px 4px; }
+    .gb-lt { top: 22px; left: 0; width: 24px; height: 24px; border-radius: 4px 0 0 4px; }
+    .gb-rt { top: 22px; right: 0; width: 24px; height: 24px; border-radius: 0 4px 4px 0; }
+    .gb-mid { top: 22px; left: 22px; width: 24px; height: 24px; background: #262930; pointer-events: none; border-radius: 2px; }
+
+    .gb-start-sel {
+      display: flex; gap: 10px; align-items: flex-end; padding-top: 24px;
+    }
+    .gb-pill-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; transform: rotate(-22deg); }
+    .gb-rubber {
+      width: 34px; height: 10px; border-radius: 99px; background: #5B606B;
+      border: 1.5px solid #2A2D34; cursor: pointer;
+      box-shadow: 1px 2px 0 rgba(0,0,0,0.3);
+    }
+    .gb-rubber:active { transform: translateY(1px); }
+    .gb-pill-lbl { font-size: 8px; font-weight: 900; color: #36417A; letter-spacing: 0.4px; }
+    body.theme-night .gb-pill-lbl { color: #9BAED4; }
+
+    .gb-ab {
+      display: flex; gap: 10px; align-items: center; transform: rotate(-22deg);
+    }
+    .gb-ab-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .gb-round {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #B8326E, #8B2252);
+      border: 2px solid #4F112D; color: #FFF; font-size: 11px; font-weight: 900;
+      cursor: pointer; box-shadow: 2px 3px 0 rgba(0,0,0,0.35);
+    }
+    .gb-round:active { transform: translate(1px, 2px); box-shadow: 1px 1px 0 rgba(0,0,0,0.35); }
+    .gb-ab-lbl { font-size: 9px; font-weight: 900; color: #36417A; }
+    body.theme-night .gb-ab-lbl { color: #9BAED4; }
 
     .scenery-layer { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
 
@@ -391,6 +461,15 @@
       <!-- ==================== TAB 1: 主畫面棲息地 ==================== -->
       <section id="tab-habitat" class="section active">
         <div class="tama-bezel">
+          <div class="gb-lens-top">
+            <div class="gb-stripe"></div>
+            <span>DOT MATRIX WITH STEREO SOUND</span>
+            <div class="gb-stripe" style="max-width:34px;"></div>
+          </div>
+          <div class="gb-battery">
+            <div class="gb-led"></div>
+            <span class="gb-bat-txt">BATTERY</span>
+          </div>
           <div class="tama-screen">
             <div id="gen1-top" class="gen1-bar top"></div>
             <div id="scenery-layer" class="scenery-layer"></div>
@@ -416,6 +495,39 @@
             </div>
 
             <div id="gen1-bot" class="gen1-bar bot"></div>
+          </div>
+        </div>
+
+        <!-- Interactive Game Boy Controls Deck -->
+        <div class="gb-controls">
+          <div class="gb-dpad">
+            <button class="gb-dpad-btn gb-up" onclick="cycleTimeMode()" title="Day / Night">▲</button>
+            <button class="gb-dpad-btn gb-dn" onclick="cycleTimeMode()" title="Day / Night">▼</button>
+            <button class="gb-dpad-btn gb-lt" onclick="cycleScene()" title="Switch Scene">◀</button>
+            <button class="gb-dpad-btn gb-rt" onclick="cycleScene()" title="Switch Scene">▶</button>
+            <div class="gb-dpad-btn gb-mid">●</div>
+          </div>
+
+          <div class="gb-start-sel">
+            <div class="gb-pill-wrap">
+              <button class="gb-rubber" onclick="toggleLang()" title="EN / 繁中"></button>
+              <span class="gb-pill-lbl">SELECT</span>
+            </div>
+            <div class="gb-pill-wrap">
+              <button class="gb-rubber" onclick="openStageModal()" title="Stages"></button>
+              <span class="gb-pill-lbl">START</span>
+            </div>
+          </div>
+
+          <div class="gb-ab">
+            <div class="gb-ab-wrap">
+              <button class="gb-round" onclick="togglePajama()" title="Pajamas">B</button>
+              <span class="gb-ab-lbl">B</span>
+            </div>
+            <div class="gb-ab-wrap">
+              <button class="gb-round" onclick="tapDino()" title="Talk to Dino">A</button>
+              <span class="gb-ab-lbl">A</span>
+            </div>
           </div>
         </div>
 
