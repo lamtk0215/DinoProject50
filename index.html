@@ -1198,13 +1198,25 @@
 
       // STAGE 1 (Day 1-3): Cute Spotted Dino Egg!
       if (stageId === 1) {
+        const eggEyes = action === 'pet'
+          ? `<path d="M66 76 Q71 71 76 76" stroke="${dark}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M84 76 Q89 71 94 76" stroke="${dark}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+          : action === 'eat'
+            ? `<path d="M67 74 L74 77 L67 80" stroke="${dark}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M93 74 L86 77 L93 80" stroke="${dark}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+            : `<circle cx="71" cy="76" r="3.2" fill="${dark}"/><circle cx="89" cy="76" r="3.2" fill="${dark}"/>`;
+        const eggMouth = action === 'eat'
+          ? `<ellipse cx="80" cy="85" rx="4.5" ry="3.8" fill="#F472B6" stroke="${dark}" stroke-width="1.8"/>`
+          : action === 'pet'
+            ? `<path d="M74 82 Q80 89 86 82" stroke="${dark}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+            : `<path d="M76 83 Q80 87 84 83" stroke="${dark}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
         return `<svg viewBox="0 0 160 132" style="width:100%;height:100%;overflow:visible;">
           <ellipse cx="80" cy="116" rx="30" ry="7" fill="#000" opacity="0.14"/>
           <path d="M80 28 C52 28 44 66 46 92 C48 110 62 116 80 116 C98 116 112 110 114 92 C116 66 108 28 80 28 Z" fill="#FFFDF4" stroke="${dark}" stroke-width="3.2"/>
           <circle cx="63" cy="56" r="8" fill="#7AD8A4"/><circle cx="97" cy="68" r="10" fill="#7AD8A4"/><circle cx="68" cy="96" r="7" fill="#A7E8C2"/>
-          <circle cx="71" cy="76" r="3.2" fill="${dark}"/><circle cx="89" cy="76" r="3.2" fill="${dark}"/>
-          <ellipse cx="62" cy="82" rx="4.5" ry="2.5" fill="#FB92B2" opacity="0.75"/><ellipse cx="98" cy="82" rx="4.5" ry="2.5" fill="#FB92B2" opacity="0.75"/>
-          <path d="M76 83 Q80 87 84 83" stroke="${dark}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          ${eggEyes}
+          <ellipse cx="62" cy="82" rx="${action === 'pet' ? 6 : 4.5}" ry="${action === 'pet' ? 3.5 : 2.5}" fill="#FB92B2" opacity="${action === 'pet' ? 0.95 : 0.75}"/>
+          <ellipse cx="98" cy="82" rx="${action === 'pet' ? 6 : 4.5}" ry="${action === 'pet' ? 3.5 : 2.5}" fill="#FB92B2" opacity="${action === 'pet' ? 0.95 : 0.75}"/>
+          ${eggMouth}
+          ${action === 'eat' ? `<polygon points="94,82 96,87 101,87 97,90 98,95 94,92 90,95 91,90 87,87 92,87" fill="#FACC15" stroke="${dark}" stroke-width="1.2"/>` : ''}
         </svg>`;
       }
 
@@ -1279,9 +1291,19 @@
       else if (action === 'study') actionProp = `<g transform="translate(50,96)"><rect x="0" y="4" width="60" height="8" rx="3" fill="#B45309" stroke="${dark}" stroke-width="2"/><rect x="18" y="-4" width="24" height="10" rx="2" fill="#FFF" stroke="${dark}" stroke-width="2"/></g><circle cx="80" cy="10" r="8" fill="#FDE047" opacity="0.9"/>`;
       else if (action === 'reflect') actionProp = `<rect x="67" y="80" width="26" height="20" rx="4" fill="#F472B6" stroke="${dark}" stroke-width="2.2"/><line x1="80" y1="80" x2="80" y2="100" stroke="${dark}" stroke-width="1.8"/>`;
 
-      const eyeSvg = (action === 'meditate' || sleeping)
-        ? `<path d="M63 54 Q68 59 73 54" stroke="${dark}" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M87 54 Q92 59 97 54" stroke="${dark}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
-        : `<g class="dino-eye"><circle cx="68" cy="53" r="5" fill="${dark}"/><circle cx="66.5" cy="51.2" r="1.8" fill="#FFF"/><circle cx="92" cy="53" r="5" fill="${dark}"/><circle cx="90.5" cy="51.2" r="1.8" fill="#FFF"/></g>`;
+      const eyeSvg = action === 'pet'
+        ? `<path d="M62 54 Q68 47 74 54" stroke="${dark}" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M86 54 Q92 47 98 54" stroke="${dark}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
+        : action === 'eat'
+          ? `<path d="M63 50 L72 54 L63 58" stroke="${dark}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M97 50 L88 54 L97 58" stroke="${dark}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+          : (action === 'meditate' || sleeping)
+            ? `<path d="M63 54 Q68 59 73 54" stroke="${dark}" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M87 54 Q92 59 97 54" stroke="${dark}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
+            : `<g class="dino-eye"><circle cx="68" cy="53" r="5" fill="${dark}"/><circle cx="66.5" cy="51.2" r="1.8" fill="#FFF"/><circle cx="92" cy="53" r="5" fill="${dark}"/><circle cx="90.5" cy="51.2" r="1.8" fill="#FFF"/></g>`;
+
+      const mouthSvg = action === 'eat'
+        ? `<ellipse cx="80" cy="64" rx="5.5" ry="4.5" fill="#F472B6" stroke="${dark}" stroke-width="2"/><polygon points="94,62 96,67 101,67 97,70 98,75 94,72 90,75 91,70 87,67 92,67" fill="#FACC15" stroke="${dark}" stroke-width="1.2"/>`
+        : action === 'pet'
+          ? `<path d="M73 60 Q80 69 87 60" stroke="${dark}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+          : `<path d="M75 61 Q80 66 85 61" stroke="${dark}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
 
       return `<svg viewBox="0 0 160 132" style="width:100%;height:100%;overflow:visible;">
         <g transform="translate(80 78) scale(${scale}) translate(-80 -78)">
@@ -1295,10 +1317,10 @@
           <ellipse cx="66" cy="111" rx="9" ry="5.5" fill="${bodyCol}" stroke="${dark}" stroke-width="2.8"/>
           <ellipse cx="94" cy="111" rx="9" ry="5.5" fill="${bodyCol}" stroke="${dark}" stroke-width="2.8"/>
           <ellipse cx="80" cy="52" rx="31" ry="27" fill="${bodyCol}" stroke="${dark}" stroke-width="3.2"/>
-          <ellipse cx="58" cy="60" rx="5.5" ry="3.2" fill="#FB92B2" opacity="0.78"/>
-          <ellipse cx="102" cy="60" rx="5.5" ry="3.2" fill="#FB92B2" opacity="0.78"/>
+          <ellipse cx="58" cy="60" rx="${action === 'pet' ? 7 : 5.5}" ry="${action === 'pet' ? 4 : 3.2}" fill="#FB92B2" opacity="${action === 'pet' ? 0.95 : 0.78}"/>
+          <ellipse cx="102" cy="60" rx="${action === 'pet' ? 7 : 5.5}" ry="${action === 'pet' ? 4 : 3.2}" fill="#FB92B2" opacity="${action === 'pet' ? 0.95 : 0.78}"/>
           ${eyeSvg}
-          <path d="M75 61 Q80 66 85 61" stroke="${dark}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          ${mouthSvg}
           <path d="M58 84 Q48 88 55 95" fill="none" stroke="${dark}" stroke-width="3.2" stroke-linecap="round"/>
           <path d="M102 84 Q112 88 105 95" fill="none" stroke="${dark}" stroke-width="3.2" stroke-linecap="round"/>
           ${stageId !== 11 || sleeping ? bodyAcc : ''}
@@ -1638,39 +1660,37 @@
       state.mood = Math.min(100, (state.mood ?? 80) + 10);
       state.energy = Math.min(100, (state.energy ?? 75) + 5);
       saveState();
+      clearTimeout(actionTimer);
+      currentAction = 'pet';
       const wrap = document.getElementById('dino-wrap');
-      const fx = document.getElementById('fx-layer');
-      fx.innerHTML = '';
+      document.getElementById('fx-layer').innerHTML = '';
       wrap.className = 'dino-wrap anim-happy';
-      ['💖', '✨', '😄'].forEach((em, i) => {
-        const s = document.createElement('span'); s.className = 'float-fx'; s.textContent = em;
-        s.style.left = `${30 + i * 20}%`; s.style.top = '30%'; fx.appendChild(s);
-      });
+      wrap.innerHTML = renderDinoSVG(getStage().id, 'pet');
       document.getElementById('speech-bubble').textContent = en
-        ? 'Hehe that tickles! Mood +10 ❤️'
-        : '嘻嘻好舒服呀！謝謝主人摸摸我，開心度 +10 ❤️';
-      setTimeout(() => renderAll(), 900);
+        ? 'Hehe that tickles! Mood +10'
+        : '嘻嘻好舒服呀！謝謝主人摸摸我，開心度 +10';
+      renderAll();
+      actionTimer = setTimeout(() => { currentAction = null; renderHabitat(); }, 2400);
     }
 
     function feedDino() {
       const en = state.lang === 'en';
-      const cost = state.meat >= 5 ? 5 : 0;
+      const cost = state.meat >= 1 ? 1 : 0;
       state.meat = Math.max(0, state.meat - cost);
       state.fullness = Math.min(100, (state.fullness ?? 70) + 20);
       state.mood = Math.min(100, (state.mood ?? 80) + 10);
       saveState();
+      clearTimeout(actionTimer);
+      currentAction = 'eat';
       const wrap = document.getElementById('dino-wrap');
-      const fx = document.getElementById('fx-layer');
-      fx.innerHTML = '';
+      document.getElementById('fx-layer').innerHTML = '';
       wrap.className = 'dino-wrap anim-gulp';
-      ['⭐', '😋', '💛'].forEach((em, i) => {
-        const s = document.createElement('span'); s.className = 'float-fx'; s.textContent = em;
-        s.style.left = `${30 + i * 20}%`; s.style.top = '30%'; fx.appendChild(s);
-      });
+      wrap.innerHTML = renderDinoSVG(getStage().id, 'eat');
       document.getElementById('speech-bubble').textContent = en
-        ? (cost ? 'Nom nom! Tasty star snack (-5 ⭐) Fullness +20 😋' : 'Nom nom! Free cozy snack! Fullness +20 😋')
-        : (cost ? '嚼嚼嚼～彩色星星點心好好味（-5 ⭐）飽足度 +20 😋' : '嚼嚼嚼～主人請食免費愛心點心！飽足度 +20 😋');
-      setTimeout(() => renderAll(), 900);
+        ? (cost ? 'Nom nom! Tasty star (-1 ⭐) Fullness +20' : 'Nom nom! Free snack! Fullness +20')
+        : (cost ? '嚼嚼嚼～星星點心好好味（-1 ⭐）飽足度 +20' : '嚼嚼嚼～主人請食免費愛心點心！飽足度 +20');
+      renderAll();
+      actionTimer = setTimeout(() => { currentAction = null; renderHabitat(); }, 2400);
     }
 
     function renderHabitat() {
