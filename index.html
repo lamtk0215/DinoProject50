@@ -1996,25 +1996,30 @@
       renderStarJar();
 
       document.getElementById('postcard-count').textContent = `${state.unlockedPostcards.length}/50`;
-      document.getElementById('postcards-grid').innerHTML = POSTCARDS.map(pc => {
+      const unlockedPcs = POSTCARDS.filter(pc => state.unlockedPostcards.includes(pc.id));
+      const lockedPcs = POSTCARDS.filter(pc => !state.unlockedPostcards.includes(pc.id)).slice(0, 4);
+      document.getElementById('postcards-grid').innerHTML = [...unlockedPcs, ...lockedPcs].map(pc => {
         const ok = state.unlockedPostcards.includes(pc.id);
         const place = en ? pc.placeEn : pc.placeZh;
-        return `<button class="card" style="padding:9px;text-align:left;cursor:pointer;opacity:${ok ? 1 : 0.5};" onclick="${ok ? `openPostcardModal(${pc.id})` : `showToast('#${pc.id} ${place} 📮')`}"><div style="font-size:18px;">${ok ? '📮' : '🔒'}</div><div style="font-size:11px;font-weight:900;margin-top:2px;">#${pc.id} · ${place}</div></button>`;
+        return `<button class="card" style="padding:9px;text-align:left;cursor:pointer;opacity:${ok ? 1 : 0.5};" onclick="${ok ? `openPostcardModal(${pc.id})` : `showToast(en ? 'Walk 5 tiles on the map to unlock a random postcard! 📮' : '喺地圖每行 5 格就會隨機解鎖明信片！📮')`}"><div style="font-size:18px;">${ok ? '📮' : '🔒'}</div><div style="font-size:11px;font-weight:900;margin-top:2px;">${ok ? place : (en ? 'Mystery Postcard' : '神秘環球明信片')}</div></button>`;
       }).join('');
 
-      // Transparent Glass Display Cabinet with 25 Layered Glass Shelves (50 Global Souvenirs!)
+      // Transparent Glass Display Cabinet: show all unlocked souvenirs + 4 upcoming mystery slots (out of 50 total!)
       document.getElementById('souvenir-count').textContent = `${state.unlockedSouvenirs.length}/50`;
+      const unlockedSuvs = SOUVENIRS.filter(s => state.unlockedSouvenirs.includes(s.id));
+      const lockedSuvs = SOUVENIRS.filter(s => !state.unlockedSouvenirs.includes(s.id)).slice(0, 4);
+      const visibleSuvs = [...unlockedSuvs, ...lockedSuvs];
       let shelvesHtml = '';
-      for (let i = 0; i < SOUVENIRS.length; i += 2) {
-        const pair = SOUVENIRS.slice(i, i + 2);
+      for (let i = 0; i < visibleSuvs.length; i += 2) {
+        const pair = visibleSuvs.slice(i, i + 2);
         shelvesHtml += `<div class="glass-shelf-row">${pair.map(s => {
           const ok = state.unlockedSouvenirs.includes(s.id);
           const nm = en ? s.nameEn : s.nameZh;
           const pl = en ? s.placeEn : s.placeZh;
           return `<div class="shelf-item" style="opacity:${ok ? 1 : 0.45};" onclick="${ok ? `openBlindBox(SOUVENIRS.find(x=>x.id===${s.id}))` : ''}">
             <div style="font-size:26px;line-height:1.1;">${ok ? s.emoji : '❓'}</div>
-            <div style="font-size:11px;font-weight:900;margin-top:4px;">${ok ? nm : `#${s.id}`}</div>
-            <div style="font-size:10px;color:var(--text-muted);font-weight:700;">${ok ? pl : (en ? 'Blind Box' : '環球盲盒')}</div>
+            <div style="font-size:11px;font-weight:900;margin-top:4px;">${ok ? nm : (en ? 'Mystery Box' : '神秘手信')}</div>
+            <div style="font-size:10px;color:var(--text-muted);font-weight:700;">${ok ? pl : (en ? 'Every 3 tiles 🎁' : '每行 3 格解鎖 🎁')}</div>
           </div>`;
         }).join('')}</div>`;
       }
