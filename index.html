@@ -1666,9 +1666,11 @@
       document.getElementById('fx-layer').innerHTML = '';
       wrap.className = 'dino-wrap anim-happy';
       wrap.innerHTML = renderDinoSVG(getStage().id, 'pet');
-      document.getElementById('speech-bubble').textContent = en
-        ? 'Hehe that tickles! Mood +10'
-        : '嘻嘻好舒服呀！謝謝主人摸摸我，開心度 +10';
+      const isEgg = getStage().id === 1;
+      const lines = isEgg
+        ? (en ? ['(The egg wobbles happily~)', '(Warm little thumps inside!)'] : ['（蛋蛋開心地搖咗兩下～）', '（入面傳嚟暖笠笠嘅心跳聲～）'])
+        : (en ? ['So cozy~', 'Yay, thanks for hanging out!', 'Let’s crush today together!', 'So happy to see you!'] : ['好暖呀～', '今日都要一齊加油！', '多謝你陪我玩！', '見到你就覺得好安心～']);
+      document.getElementById('speech-bubble').textContent = lines[Math.floor(Math.random() * lines.length)];
       renderAll();
       actionTimer = setTimeout(() => { currentAction = null; renderHabitat(); }, 2400);
     }
@@ -1686,9 +1688,10 @@
       document.getElementById('fx-layer').innerHTML = '';
       wrap.className = 'dino-wrap anim-gulp';
       wrap.innerHTML = renderDinoSVG(getStage().id, 'eat');
-      document.getElementById('speech-bubble').textContent = en
-        ? (cost ? 'Nom nom! Tasty star (-1 ⭐) Fullness +20' : 'Nom nom! Free snack! Fullness +20')
-        : (cost ? '嚼嚼嚼～星星點心好好味（-1 ⭐）飽足度 +20' : '嚼嚼嚼～主人請食免費愛心點心！飽足度 +20');
+      const lines = en
+        ? ['Nom nom~ crunchy star!', 'Yum!! That was so good!', 'Happy tummy~']
+        : ['嚼嚼嚼～好香脆！', '好好味呀，多謝！', '食飽飽充滿力量！'];
+      document.getElementById('speech-bubble').textContent = lines[Math.floor(Math.random() * lines.length)];
       renderAll();
       actionTimer = setTimeout(() => { currentAction = null; renderHabitat(); }, 2400);
     }
