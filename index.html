@@ -120,16 +120,16 @@
       display: inline-flex; align-items: center; gap: 3px;
       background: var(--pill-bg); border: 2px solid var(--pill-border);
       color: var(--pill-text); border-radius: 6px;
-      padding: 3px 7px; font-size: 11px; font-weight: 800;
+      padding: 4px 8px; font-size: 13px; font-weight: 800;
       cursor: pointer; user-select: none;
       box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
     }
     .pill:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 rgba(0,0,0,0.2); }
-    .dev-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 10px; }
+    .dev-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 12px; }
     .dev-btn {
       background: var(--pill-bg); border: 1.5px solid var(--pill-border);
-      color: var(--text-main); border-radius: 4px; padding: 2px 6px;
-      font-size: 10px; font-weight: 800; cursor: pointer;
+      color: var(--text-main); border-radius: 4px; padding: 3px 8px;
+      font-size: 12px; font-weight: 800; cursor: pointer;
     }
 
     .main-area { flex: 1; padding: 12px 14px calc(86px + env(safe-area-inset-bottom, 0px)); }
@@ -244,12 +244,12 @@
       position: relative; z-index: 10; align-self: center; max-width: 96%;
       background: rgba(255,255,255,0.94); color: #1C2B22;
       border: 2px solid #7FA994; border-radius: 14px;
-      padding: 6px 12px; font-size: 12px; font-weight: 700; line-height: 1.35;
+      padding: 7px 13px; font-size: 14px; font-weight: 700; line-height: 1.4;
       text-align: center; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
     body.retro-90s .speech-bubble {
       background: #C7D3B3; color: #1A2418; border: 2px solid #1A2418; border-radius: 4px;
-      font-size: 11px; box-shadow: none;
+      font-size: 13px; box-shadow: none;
     }
 
     .stage-center {
@@ -301,14 +301,14 @@
     /* Buttons & Inputs */
     .btn {
       border: 1.5px solid var(--pill-border); background: var(--pill-bg); color: var(--pill-text);
-      border-radius: 12px; padding: 7px 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+      border-radius: 12px; padding: 7px 11px; font-size: 14px; font-weight: 800; cursor: pointer;
     }
     .btn:active { transform: translateY(1.5px); }
     .btn-primary { background: var(--accent); border-color: var(--accent-dark); color: #FFFFFF; }
     body.theme-night:not(.retro-90s) .btn-primary { color: #0B1F33; }
     .icon-sm {
-      width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--pill-border);
-      background: var(--pill-bg); color: var(--text-muted); font-size: 11px; font-weight: 800;
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--pill-border);
+      background: var(--pill-bg); color: var(--text-muted); font-size: 13px; font-weight: 800;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
@@ -317,13 +317,13 @@
 
     .habit-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .habit-left { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; background: none; border: none; text-align: left; color: inherit; cursor: pointer; padding: 0; }
-    .habit-icon { width: 36px; height: 36px; border-radius: 12px; background: var(--pill-bg); border: 1.5px solid var(--pill-border); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-    .habit-title { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .habit-sub { font-size: 11px; color: var(--text-muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .habit-icon { width: 38px; height: 38px; border-radius: 12px; background: var(--pill-bg); border: 1.5px solid var(--pill-border); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .habit-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .habit-sub { font-size: 13px; color: var(--text-muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .text-input {
-      width: 100%; margin-top: 8px; padding: 7px 10px; border-radius: 10px;
+      width: 100%; margin-top: 8px; padding: 8px 10px; border-radius: 10px;
       border: 1.5px solid var(--pill-border); background: var(--input-bg); color: var(--text-main);
-      font-size: 12px; outline: none;
+      font-size: 14px; outline: none;
     }
 
     /* Emoji Picker */
@@ -336,12 +336,12 @@
     .emoji-opt.sel { border-color: var(--accent); background: rgba(69,166,117,0.2); transform: scale(1.06); }
 
     /* Map */
-    .zone-banner { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 10px; background: var(--pill-bg); color: var(--pill-text); margin: 6px 0 4px; display: inline-block; }
+    .zone-banner { font-size: 13px; font-weight: 800; padding: 5px 10px; border-radius: 10px; background: var(--pill-bg); color: var(--pill-text); margin: 6px 0 4px; display: inline-block; }
     .map-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 6px; }
     .tile {
-      position: relative; height: 50px; border-radius: 14px; border: 2px solid var(--pill-border);
+      position: relative; height: 52px; border-radius: 14px; border: 2px solid var(--pill-border);
       background: var(--pill-bg); display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 10px; font-weight: 800; color: var(--text-muted); cursor: pointer;
+      font-size: 12px; font-weight: 800; color: var(--text-muted); cursor: pointer;
     }
     .tile.passed { background: #DFF5E8; border-color: #6FCF9E; color: #1E6340; }
     body.theme-night:not(.retro-90s) .tile.passed { background: #16473B; border-color: #5CE1A8; color: #8AF0C8; }
@@ -361,7 +361,7 @@
     .nav-btn {
       background: none; border: none; border-radius: 14px; padding: 6px 4px;
       display: flex; flex-direction: column; align-items: center; gap: 2px;
-      color: var(--text-muted); font-size: 11px; font-weight: 800; cursor: pointer;
+      color: var(--text-muted); font-size: 13px; font-weight: 800; cursor: pointer;
     }
     .nav-btn.active { background: var(--pill-bg); color: var(--accent-dark); }
     body.theme-night:not(.retro-90s) .nav-btn.active { color: #7EE8C0; }
