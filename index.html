@@ -1436,10 +1436,9 @@
 
     function advanceTile(steps) {
       const prev = state.tile;
-      state.tile = state.tile + steps;
+      state.tile = Math.min(50, state.tile + steps);
       for (let t = prev + 1; t <= state.tile; t++) {
-        const localT = ((t - 1) % 25) + 1;
-        if (localT % 3 === 0) {
+        if (t % 5 === 0) {
           const pool = SOUVENIRS.filter(s => !state.unlockedSouvenirs.includes(s.id));
           if (pool.length) {
             const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -1447,7 +1446,7 @@
             openBlindBox(pick);
           }
         }
-        if (localT % 5 === 0) {
+        if ([7, 14, 21, 28, 35, 42, 50].includes(t)) {
           const pool = POSTCARDS.filter(p => !state.unlockedPostcards.includes(p.id));
           if (pool.length) {
             const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -1889,20 +1888,15 @@
 
     function renderWorldMap() {
       const en = state.lang === 'en';
-      const curTile = ((state.tile - 1) % 25) + 1;
-      const zones = [
-        { from: 1, to: 10, name: en ? '🌱 Tiles 1–10 | Forest & Coast' : '🌱 第 1–10 格｜森林與陽光海岸' },
-        { from: 11, to: 25, name: en ? '🌍 Tiles 11–25 | World Landmarks' : '🌍 第 11–25 格｜環球地標巡禮' }
-      ];
       let html = '';
-      zones.forEach(z => {
-        html += `<div class="zone-banner">${z.name}</div>`;
+      MAP_ZONES.forEach(z => {
+        html += `<div class="zone-banner">${en ? z.nameEn : z.nameZh}</div>`;
         for (let start = z.from; start <= z.to; start += 5) {
           let row = [start, start + 1, start + 2, start + 3, start + 4];
           if (((start - 1) / 5) % 2 === 1) row.reverse();
           html += `<div class="map-row">${row.map(n => {
-            const isCur = n === curTile, passed = n < curTile;
-            const isGift = n % 3 === 0, isPost = n % 5 === 0;
+            const isCur = n === state.tile, passed = n < state.tile;
+            const isGift = n % 5 === 0, isPost = [7, 14, 21, 28, 35, 42, 50].includes(n);
             const icon = isCur ? '🦖' : isPost ? (passed ? '✨' : '📮') : isGift ? (passed ? '✨' : '🎁') : (passed ? '🦕' : '·');
             return `<div class="tile ${passed ? 'passed' : ''} ${(isGift || isPost) ? 'chest' : ''} ${isCur ? 'current' : ''}"><span style="font-size:16px;">${icon}</span><span>${n}</span></div>`;
           }).join('')}</div>`;
@@ -1982,30 +1976,29 @@
       document.getElementById('lbl-tasks-title').textContent = en ? '✨ Today’s Project 50 Goals' : '✨ 今日 Project 50 目標';
       document.getElementById('lbl-tasks-sub').textContent = en ? '+15 ⭐ each · Tap ✏️ to edit or ✕ to remove' : '+15 ⭐/項 · 按 ✏️ 修改或 ✕ 移除';
       document.getElementById('btn-add-task').textContent = en ? '+ Add Goal' : '+ 新增目標';
-      document.getElementById('lbl-map-title').textContent = en ? '🗺️ 25-Tile World Tour Map' : '🗺️ 25 格環遊世界地圖';
-      document.getElementById('lbl-map-sub').textContent = en ? 'Every 3 tiles: Souvenir 🎁 · Every 5 tiles: Postcard 📮' : '每 3 格開隨機手信 🎁 · 每 5 格收隨機明信片 📮';
+      document.getElementById('lbl-map-title').textContent = en ? '🗺️ 50-Tile World Tour Map' : '🗺️ 50 格環遊世界地圖';
+      document.getElementById('lbl-map-sub').textContent = en ? 'Every 5 tiles: Souvenir 🎁 · Day 7/14/21/28/35/42/50: Postcard 📮' : '每 5 格開隨機手信 🎁 · 第 7/14/21/28/35/42/50 格收明信片 📮';
       document.getElementById('btn-speed-shoes').innerHTML = en ? '👟 Speed Shoes<br><span style="font-size:10px;">25 ⭐ (+1 tile)</span>' : '👟 加速鞋<br><span style="font-size:10px;">25 ⭐ (+1格)</span>';
       document.getElementById('lbl-booklet-title').innerHTML = en ? `📘 Project 50 Memory Booklet (Season <span id="season-num">${state.season || 1}</span>)` : `📘 Project 50 紀念小冊子（第 <span id="season-num">${state.season || 1}</span> 季）`;
       document.getElementById('lbl-booklet-sub').textContent = en ? 'At Age 50 your dino becomes a Mentor & archives your journey!' : '50 歲後恐龍成為旅人導師，可隨時重溫小冊子並開啟新一季！';
       document.getElementById('btn-open-booklet').textContent = en ? '📘 Booklet' : '📘 小冊子';
       document.getElementById('lbl-buildings-title').textContent = en ? '🫙 Colorful Origami Star Glass Jar' : '🫙 彩色摺紙星星許願樽';
-      document.getElementById('lbl-postcards-title').textContent = en ? '📮 50 World Travel Postcards' : '📮 50 張環球旅行明信片';
-      document.getElementById('lbl-souvenirs-title').textContent = en ? '🪟 50 Global Souvenirs Glass Cabinet' : '🪟 50 件環球手信透明玻璃展示櫃';
+      document.getElementById('lbl-postcards-title').textContent = en ? '📮 World Travel Postcards' : '📮 環球旅行明信片';
+      document.getElementById('lbl-souvenirs-title').textContent = en ? '🪟 Global Souvenirs Glass Cabinet' : '🪟 環球手信透明玻璃展示櫃';
 
       document.getElementById('shop-meat').textContent = state.meat;
       renderStarJar();
 
-      document.getElementById('postcard-count').textContent = `${state.unlockedPostcards.length}/50`;
+      document.getElementById('postcard-count').textContent = en ? `Collected: ${state.unlockedPostcards.length}` : `已收藏 ${state.unlockedPostcards.length} 張`;
       const unlockedPcs = POSTCARDS.filter(pc => state.unlockedPostcards.includes(pc.id));
       const lockedPcs = POSTCARDS.filter(pc => !state.unlockedPostcards.includes(pc.id)).slice(0, 4);
       document.getElementById('postcards-grid').innerHTML = [...unlockedPcs, ...lockedPcs].map(pc => {
         const ok = state.unlockedPostcards.includes(pc.id);
         const place = en ? pc.placeEn : pc.placeZh;
-        return `<button class="card" style="padding:9px;text-align:left;cursor:pointer;opacity:${ok ? 1 : 0.5};" onclick="${ok ? `openPostcardModal(${pc.id})` : `showToast(en ? 'Walk 5 tiles on the map to unlock a random postcard! 📮' : '喺地圖每行 5 格就會隨機解鎖明信片！📮')`}"><div style="font-size:18px;">${ok ? '📮' : '🔒'}</div><div style="font-size:11px;font-weight:900;margin-top:2px;">${ok ? place : (en ? 'Mystery Postcard' : '神秘環球明信片')}</div></button>`;
+        return `<button class="card" style="padding:9px;text-align:left;cursor:pointer;opacity:${ok ? 1 : 0.5};" onclick="${ok ? `openPostcardModal(${pc.id})` : `showToast(state.lang==='en' ? 'Reach a 📮 tile on the map to unlock a mystery postcard!' : '行到地圖 📮 里程碑格就會寄嚟神秘明信片！')`}"><div style="font-size:18px;">${ok ? '📮' : '🔒'}</div><div style="font-size:11px;font-weight:900;margin-top:2px;">${ok ? place : (en ? 'Mystery Postcard' : '神秘環球明信片')}</div></button>`;
       }).join('');
 
-      // Transparent Glass Display Cabinet: show all unlocked souvenirs + 4 upcoming mystery slots (out of 50 total!)
-      document.getElementById('souvenir-count').textContent = `${state.unlockedSouvenirs.length}/50`;
+      document.getElementById('souvenir-count').textContent = en ? `Collected: ${state.unlockedSouvenirs.length}` : `已收藏 ${state.unlockedSouvenirs.length} 件`;
       const unlockedSuvs = SOUVENIRS.filter(s => state.unlockedSouvenirs.includes(s.id));
       const lockedSuvs = SOUVENIRS.filter(s => !state.unlockedSouvenirs.includes(s.id)).slice(0, 4);
       const visibleSuvs = [...unlockedSuvs, ...lockedSuvs];
@@ -2018,8 +2011,8 @@
           const pl = en ? s.placeEn : s.placeZh;
           return `<div class="shelf-item" style="opacity:${ok ? 1 : 0.45};" onclick="${ok ? `openBlindBox(SOUVENIRS.find(x=>x.id===${s.id}))` : ''}">
             <div style="font-size:26px;line-height:1.1;">${ok ? s.emoji : '❓'}</div>
-            <div style="font-size:11px;font-weight:900;margin-top:4px;">${ok ? nm : (en ? 'Mystery Box' : '神秘手信')}</div>
-            <div style="font-size:10px;color:var(--text-muted);font-weight:700;">${ok ? pl : (en ? 'Every 3 tiles 🎁' : '每行 3 格解鎖 🎁')}</div>
+            <div style="font-size:11px;font-weight:900;margin-top:4px;">${ok ? nm : (en ? 'Mystery Souvenir' : '神秘環球手信')}</div>
+            <div style="font-size:10px;color:var(--text-muted);font-weight:700;">${ok ? pl : (en ? 'Every 5 tiles 🎁' : '每行 5 格解鎖 🎁')}</div>
           </div>`;
         }).join('')}</div>`;
       }
