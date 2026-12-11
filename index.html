@@ -870,12 +870,18 @@
       ];
     }
 
+    function getLocalDateStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
     function defaultState() {
       return {
         day: 1, tile: 1, meat: 45,
         lang: 'zh',
         retro90s: false, timeMode: 'auto', pajamaMode: 'auto', // 'auto' | 'on' | 'off'
         daySceneIdx: 0, nightSceneIdx: 0,
+        lastActiveDate: getLocalDateStr(),
         waterMl: 0, todayDone: {}, notes: {},
         tasks: defaultTasks(),
         unlockedSouvenirs: [], unlockedBuildings: [], unlockedPostcards: []
@@ -886,14 +892,67 @@
     let currentAction = null, actionTimer = null, activePostcard = null, pcFlipped = false;
     let editingHabitId = null, pickedEmoji = '🛌';
 
+    function checkMidnightRollover(shouldRender = false) {
+      const today = getLocalDateStr();
+      if (!state.lastActiveDate) {
+        state.lastActiveDate = today;
+        saveState();
+        return false;
+      }
+      if (state.lastActiveDate !== today) {
+        const prev = new Date(state.lastActiveDate + 'T00:00:00');
+        const curr = new Date(today + 'T00:00:00');
+        const diffDays = Math.round((curr - prev) / 86400000);
+        if (diffDays > 0) {
+          state.day = Math.min(50, state.day + diffDays);
+          state.todayDone = {};
+          state.waterMl = 0;
+          state.fullness = Math.max(40, (state.fullness ?? 70) - 15);
+          state.energy = 80;
+          state.lastActiveDate = today;
+          saveState();
+          if (shouldRender) {
+            renderAll();
+            showToast(state.lang === 'en' ? `☀️ Welcome to Day ${state.day}!` : `☀️ 新一日開始！歡迎來到 Day ${state.day}`);
+          }
+          return true;
+        }
+        state.lastActiveDate = today;
+        saveState();
+      }
+      return false;
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
         if (!raw) return defaultState();
         const p = JSON.parse(raw);
-        return { ...defaultState(), ...p, tasks: Array.isArray(p.tasks) ? p.tasks : defaultTasks() };
+        const merged = { ...defaultState(), ...p, tasks: Array.isArray(p.tasks) ? p.tasks : defaultTasks() };
+        const today = getLocalDateStr();
+        if (merged.lastActiveDate && merged.lastActiveDate !== today) {
+          const prev = new Date(merged.lastActiveDate + 'T00:00:00');
+          const curr = new Date(today + 'T00:00:00');
+          const diffDays = Math.round((curr - prev) / 86400000);
+          if (diffDays > 0) {
+            merged.day = Math.min(50, (merged.day || 1) + diffDays);
+            merged.todayDone = {};
+            merged.waterMl = 0;
+            merged.fullness = Math.max(40, (merged.fullness ?? 70) - 15);
+            merged.energy = 80;
+          }
+        }
+        merged.lastActiveDate = today;
+        localStorage.setItem(STORE_KEY, JSON.stringify(merged));
+        return merged;
       } catch { return defaultState(); }
     }
+
+    // Auto-rollover right after local 23:59 -> 00:00 even if app stays open in background!
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkMidnightRollover(true);
+    });
+    setInterval(() => checkMidnightRollover(true), 30000);
     function saveState() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
     function isNight() {
       if (state.timeMode === 'day') return false;
