@@ -962,6 +962,7 @@
         if (diffDays > 0) {
           archiveNotesToDiary(state, state.lastActiveDate);
           state.day = Math.min(50, state.day + diffDays);
+          if (state.tile < state.day) advanceTile(state.day - state.tile);
           state.todayDone = {};
           state.waterMl = 0;
           state.fullness = Math.max(40, (state.fullness ?? 70) - 15);
@@ -999,6 +1000,10 @@
             merged.fullness = Math.max(40, (merged.fullness ?? 70) - 15);
             merged.energy = 80;
           }
+        }
+        // Always keep World Map tile at least synced with current Day!
+        if ((merged.tile || 1) < (merged.day || 1)) {
+          merged.tile = merged.day;
         }
         merged.lastActiveDate = today;
         localStorage.setItem(STORE_KEY, JSON.stringify(merged));
