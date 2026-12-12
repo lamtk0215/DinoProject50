@@ -93,14 +93,14 @@
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0;
+      margin: 0; padding: 0; overflow-x: hidden;
       background: var(--bg-outer); color: var(--text-main);
       font-family: ui-monospace, "SF Mono", "PingFang TC", "Noto Sans TC", Menlo, Consolas, monospace;
       overscroll-behavior-y: none;
     }
 
     .phone-shell {
-      max-width: 430px; min-height: 100dvh; margin: 0 auto;
+      width: 100%; max-width: 430px; min-height: 100dvh; margin: 0 auto; overflow-x: hidden;
       background: var(--shell-bg);
       border-left: 3px solid var(--shell-border);
       border-right: 3px solid var(--shell-border);
@@ -112,10 +112,10 @@
     .top-bar {
       position: sticky; top: 0; z-index: 30;
       background: var(--bar-bg); border-bottom: 3px solid var(--bar-border);
-      padding: 8px 12px; display: flex; flex-direction: column; gap: 6px;
+      padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;
       backdrop-filter: blur(8px);
     }
-    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
     .pill {
       display: inline-flex; align-items: center; gap: 3px;
       background: var(--pill-bg); border: 2px solid var(--pill-border);
@@ -663,14 +663,14 @@
         <select id="rem-mode" class="text-input" style="margin-top:0;" onchange="toggleRemInputs()">
           <option value="off">🔕 關閉提醒 / Off</option>
           <option value="daily">⏰ 一日一次 / Once Daily</option>
-          <option value="interval">🔁 每 X 小時 / Every X Hours</option>
+          <option value="interval">🔁 定時循環提醒 / Recurring Interval</option>
         </select>
         <div id="rem-daily-wrap" style="display:none;">
           <label style="font-size:12px;font-weight:800;color:var(--text-muted);">提醒時間 (HH:MM)</label>
           <input id="rem-time" type="time" value="09:00" class="text-input" style="margin-top:4px;" />
         </div>
         <div id="rem-interval-wrap" style="display:none;">
-          <label style="font-size:12px;font-weight:800;color:var(--text-muted);">間隔小時 (Hours)</label>
+          <label style="font-size:12px;font-weight:800;color:var(--text-muted);">提醒間隔 / Repeat Every</label>
           <select id="rem-hours" class="text-input" style="margin-top:4px;">
             <option value="1">每 1 小時 / Every 1h</option>
             <option value="2" selected>每 2 小時 / Every 2h</option>
@@ -679,10 +679,7 @@
             <option value="6">每 6 小時 / Every 6h</option>
           </select>
         </div>
-        <div style="font-size:11px;color:var(--text-muted);line-height:1.45;" id="lbl-rem-hint">
-          💛 暖心 · 🎉 搞笑 · 😈 毒舌提醒隨機輪流出現，同一日絕不重覆！
-        </div>
-        <div style="display:flex;gap:6px;margin-top:4px;">
+        <div style="display:flex;gap:6px;margin-top:6px;">
           <button class="btn" style="flex:1;" onclick="testCurrentReminder()" id="btn-rem-test">🔔 試睇提醒</button>
           <button class="btn btn-primary" style="flex:1;" onclick="saveReminderModal()" id="btn-rem-save">儲存設定 ✨</button>
         </div>
@@ -932,6 +929,25 @@
     let currentAction = null, actionTimer = null, activePostcard = null, pcFlipped = false;
     let editingHabitId = null, pickedEmoji = '🛌';
 
+    function archiveNotesToDiary(targetState, dateStr) {
+      if (!targetState.notes) return;
+      if (!Array.isArray(targetState.diaryHistory)) targetState.diaryHistory = [];
+      const entries = [];
+      Object.keys(targetState.notes).forEach(taskId => {
+        const text = (targetState.notes[taskId] || '').trim();
+        if (!text) return;
+        const task = (targetState.tasks || []).find(t => t.id === taskId);
+        entries.push({
+          date: dateStr || targetState.lastActiveDate || getLocalDateStr(),
+          day: targetState.day || 1,
+          taskTitle: task ? `${task.emoji} ${task.title}` : '📓 日記',
+          text
+        });
+      });
+      if (entries.length) targetState.diaryHistory.unshift(...entries);
+      targetState.notes = {};
+    }
+
     function checkMidnightRollover(shouldRender = false) {
       const today = getLocalDateStr();
       if (!state.lastActiveDate) {
@@ -944,6 +960,7 @@
         const curr = new Date(today + 'T00:00:00');
         const diffDays = Math.round((curr - prev) / 86400000);
         if (diffDays > 0) {
+          archiveNotesToDiary(state, state.lastActiveDate);
           state.day = Math.min(50, state.day + diffDays);
           state.todayDone = {};
           state.waterMl = 0;
@@ -975,6 +992,7 @@
           const curr = new Date(today + 'T00:00:00');
           const diffDays = Math.round((curr - prev) / 86400000);
           if (diffDays > 0) {
+            archiveNotesToDiary(merged, merged.lastActiveDate);
             merged.day = Math.min(50, (merged.day || 1) + diffDays);
             merged.todayDone = {};
             merged.waterMl = 0;
@@ -1485,14 +1503,6 @@
         ? `Awesome! Completed "${task.title}"! +15 Origami Stars ⭐`
         : `完成「${task.title}」啦！獲得 +15 顆摺紙星星 ⭐`;
       wrap.innerHTML = renderDinoSVG(getStage().id, currentAction);
-
-      if (!state.retro90s) {
-        if (currentAction === 'shoot') { const b = document.createElement('span'); b.className = 'ball-fx'; b.textContent = '🏀'; fx.appendChild(b); }
-        [task.emoji, '✨'].forEach((em, i) => {
-          const s = document.createElement('span'); s.className = 'float-fx'; s.textContent = em;
-          s.style.left = `${36 + i * 24}%`; s.style.top = '32%'; fx.appendChild(s);
-        });
-      }
       actionTimer = setTimeout(() => { currentAction = null; renderHabitat(); }, 3800);
     }
 
@@ -2031,6 +2041,25 @@
           </button>
           ${atDay50 ? `<button class="btn" style="width:100%;" onclick="closeModal('modal-booklet')">${en ? 'Stay on Day 50 for now' : '先留喺 Day 50 逛逛'}</button>` : ''}
         </div>
+      </div>`;
+
+      // Show Daily Journal & Reflection Notes (Today + Past Days) right inside the Booklet!
+      const todayNotes = Object.keys(state.notes || {}).map(id => {
+        const text = (state.notes[id] || '').trim();
+        if (!text) return null;
+        const t = (state.tasks || []).find(x => x.id === id);
+        return { date: getLocalDateStr(), day: state.day, taskTitle: t ? `${t.emoji} ${t.title}` : '📓 日記', text };
+      }).filter(Boolean);
+      const allDiary = [...todayNotes, ...(state.diaryHistory || [])];
+      html += `<div class="card">
+        <div style="font-size:13px;font-weight:900;margin-bottom:6px;">📓 ${en ? `Daily Journal & Notes (${allDiary.length})` : `每日反思與心情筆記（${allDiary.length} 則）`}</div>
+        ${allDiary.length
+          ? allDiary.slice(0, 30).map(d => `<div style="padding:6px 0;border-bottom:1px dashed var(--pill-border);">
+              <div style="font-size:10px;font-weight:800;color:var(--text-muted);">Day ${d.day} · ${d.date} · ${d.taskTitle}</div>
+              <div style="font-size:12px;font-weight:600;margin-top:2px;line-height:1.45;">${d.text}</div>
+            </div>`).join('')
+          : `<div style="font-size:11px;color:var(--text-muted);">${en ? 'Your daily reflection & notes will automatically be saved here every night!' : '每日寫低嘅反思同心情筆記，過咗午夜會自動珍藏喺度，並清空第二日嘅輸入框！'}</div>`
+        }
       </div>`;
 
       if (booklets.length === 0) {
