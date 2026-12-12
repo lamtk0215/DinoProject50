@@ -115,7 +115,9 @@
       padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;
       backdrop-filter: blur(8px);
     }
-    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 3px; flex-wrap: nowrap; }
+    .top-row .pill { padding: 3px 6px; font-size: 10.5px; white-space: nowrap; flex-shrink: 0; }
+    .top-row > button.pill { min-width: 0; flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; }
     .pill {
       display: inline-flex; align-items: center; gap: 3px;
       background: var(--pill-bg); border: 2px solid var(--pill-border);
