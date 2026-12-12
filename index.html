@@ -321,7 +321,9 @@
     .habit-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .habit-sub { font-size: 13px; color: var(--text-muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .text-input {
-      width: 100%; margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      width: 100%; max-width: 100%; min-width: 0; display: block;
+      -webkit-appearance: none; appearance: none;
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
       border: 1.5px solid var(--pill-border); background: var(--input-bg); color: var(--text-main);
       font-size: 14px; outline: none;
     }
@@ -372,7 +374,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 396px; max-height: 84dvh; overflow-y: auto;
+      width: 100%; max-width: 396px; max-height: 84dvh; overflow-y: auto; overflow-x: hidden;
       background: var(--modal-bg); border: 2px solid var(--pill-border);
       border-radius: 24px; padding: 16px; color: var(--text-main);
     }
@@ -666,11 +668,11 @@
           <option value="interval">🔁 定時循環提醒 / Recurring Interval</option>
         </select>
         <div id="rem-daily-wrap" style="display:none;">
-          <label style="font-size:12px;font-weight:800;color:var(--text-muted);">提醒時間 (HH:MM)</label>
-          <input id="rem-time" type="time" value="09:00" class="text-input" style="margin-top:4px;" />
+          <label id="lbl-rem-time" style="font-size:12px;font-weight:800;color:var(--text-muted);">提醒時間 (HH:MM)</label>
+          <input id="rem-time" type="time" value="09:00" class="text-input" style="margin-top:4px;width:100%;max-width:100%;box-sizing:border-box;" />
         </div>
         <div id="rem-interval-wrap" style="display:none;">
-          <label style="font-size:12px;font-weight:800;color:var(--text-muted);">提醒間隔 / Repeat Every</label>
+          <label id="lbl-rem-hours" style="font-size:12px;font-weight:800;color:var(--text-muted);">提醒間隔 / Repeat Every</label>
           <select id="rem-hours" class="text-input" style="margin-top:4px;">
             <option value="1">每 1 小時 / Every 1h</option>
             <option value="2" selected>每 2 小時 / Every 2h</option>
@@ -691,7 +693,7 @@
   <div id="modal-stages" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-stages')">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <b style="font-size:15px;">📖 恐龍人生進化圖鑑（1–50 歲）</b>
+        <b id="stages-modal-title" style="font-size:15px;">📖 恐龍人生進化圖鑑（1–50 歲）</b>
         <button class="pill" onclick="closeModal('modal-stages')">✕</button>
       </div>
       <div id="stages-grid" class="grid-2"></div>
@@ -1699,13 +1701,17 @@
 
     /* ==================== MODALS & RENDERERS ==================== */
     function openStageModal() {
-      const cur = getStage().id;
+      const cur = getStage().id, en = state.lang === 'en';
+      document.getElementById('stages-modal-title').textContent = en ? '📖 Dino Life Stages (Age 1–50)' : '📖 恐龍人生進化圖鑑（1–50 歲）';
       document.getElementById('stages-grid').innerHTML = LIFE_STAGES.map(s => {
         const ok = s.id <= cur;
+        const sTitle = en ? s.titleEn : s.title;
+        const sAge = en ? s.ageLabelEn : s.ageLabel;
+        const sDesc = en ? s.descEn : s.desc;
         return `<div class="card ${ok ? '' : 'silhouette'}" style="text-align:center;padding:10px;">
           <div style="height:84px;display:flex;align-items:center;justify-content:center;">${renderDinoSVG(s.id, null, true)}</div>
-          <div style="font-size:12px;font-weight:900;margin-top:4px;">${ok ? `${s.icon} ${s.title}` : `🔒 ${s.ageLabel}`}</div>
-          <div style="font-size:10px;color:var(--text-muted);font-weight:700;">${ok ? `${s.ageLabel} · ${s.desc}` : `Day ${s.minDay}`}</div>
+          <div style="font-size:12px;font-weight:900;margin-top:4px;">${ok ? `${s.icon} ${sTitle}` : `🔒 ${sAge}`}</div>
+          <div style="font-size:10px;color:var(--text-muted);font-weight:700;">${ok ? `${sAge} · ${sDesc}` : `Day ${s.minDay}`}</div>
         </div>`;
       }).join('');
       document.getElementById('modal-stages').classList.add('open');
@@ -1929,9 +1935,14 @@
       const task = state.tasks.find(t => t.id === taskId);
       if (!task) return;
       const en = state.lang === 'en';
+      const defaultEnNames = { water: 'Hydration (2,500ml)', exercise: 'Daily Exercise', think: 'Reading / Think Again', mindful: 'Mindfulness', reflect: 'Evening Reflection' };
+      const tName = (en && defaultEnNames[task.id] && task.title.match(/[\u4e00-\u9fff]/)) ? defaultEnNames[task.id] : task.title;
       const rem = (state.reminders || {})[taskId] || { mode: 'off', time: '09:00', hours: 2 };
       document.getElementById('rem-modal-title').textContent = en ? '🔔 Activity Reminder' : '🔔 設定活動提醒';
-      document.getElementById('rem-task-name').textContent = `${task.emoji} ${task.title}`;
+      document.getElementById('rem-task-name').textContent = `${task.emoji} ${tName}`;
+      document.getElementById('lbl-rem-mode').textContent = en ? 'Reminder Frequency' : '提醒頻率';
+      document.getElementById('lbl-rem-time').textContent = en ? 'Reminder Time (HH:MM)' : '提醒時間 (HH:MM)';
+      document.getElementById('lbl-rem-hours').textContent = en ? 'Repeat Every' : '提醒間隔';
       document.getElementById('rem-mode').value = rem.mode || 'off';
       document.getElementById('rem-time').value = rem.time || '09:00';
       document.getElementById('rem-hours').value = String(rem.hours || 2);
