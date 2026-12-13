@@ -1492,9 +1492,9 @@
 
       if (editingHabitId) {
         const h = state.tasks.find(t => t.id === editingHabitId);
-        if (h) { h.emoji = pickedEmoji; h.title = title; h.sub = sub; }
+        if (h) { h.emoji = pickedEmoji; h.title = title; h.sub = sub; h.customEdited = true; }
       } else {
-        state.tasks.push({ id: 'h_' + Date.now(), type: 'note', emoji: pickedEmoji, title, sub, action: 'reflect' });
+        state.tasks.push({ id: 'h_' + Date.now(), type: 'note', emoji: pickedEmoji, title, sub, action: 'reflect', customEdited: true });
       }
       saveState(); closeModal('modal-habit'); renderAll();
       showToast('✨ 目標已儲存！');
@@ -1894,6 +1894,13 @@
           : (en ? `Mochi · Age ${state.day} ${stTitle}` : `麻糬 · ${state.day} 歲 ${stTitle}`);
       }
 
+      const defaultZhTitles = {
+        water: '飲水目標（2,500ml）',
+        exercise: '每日運動（Exercise）',
+        think: '閱讀 / 批判思考（Think Again）',
+        mindful: '靜心冥想（Mindfulness）',
+        reflect: '每日反思（Reflection）'
+      };
       const defaultEnMap = {
         water: ['Hydration (2,500ml)', 'Sip water to stay energized'],
         exercise: ['Daily Exercise', 'Basketball shooting or workout'],
@@ -1904,8 +1911,9 @@
 
       document.getElementById('tasks-list').innerHTML = state.tasks.map(t => {
         const done = !!state.todayDone[t.id];
-        const tTitle = (en && defaultEnMap[t.id] && t.title.match(/[\u4e00-\u9fff]/)) ? defaultEnMap[t.id][0] : t.title;
-        const tSub = (en && defaultEnMap[t.id] && t.sub.match(/[\u4e00-\u9fff]/)) ? defaultEnMap[t.id][1] : t.sub;
+        const isUnmodifiedDefault = !t.customEdited && defaultZhTitles[t.id] && t.title === defaultZhTitles[t.id];
+        const tTitle = (en && isUnmodifiedDefault && defaultEnMap[t.id]) ? defaultEnMap[t.id][0] : t.title;
+        const tSub = (en && isUnmodifiedDefault && defaultEnMap[t.id]) ? defaultEnMap[t.id][1] : t.sub;
         const rem = (state.reminders || {})[t.id];
         const remOn = rem && rem.mode && rem.mode !== 'off';
         const remStyle = remOn ? 'background:#FEF08A;border-color:#CA8A04;color:#854D0E;' : '';
