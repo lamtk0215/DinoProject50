@@ -699,6 +699,9 @@
           <button class="btn" style="flex:1;" onclick="testCurrentReminder()" id="btn-rem-test">🔔 試睇提醒</button>
           <button class="btn btn-primary" style="flex:1;" onclick="saveReminderModal()" id="btn-rem-save">儲存設定 ✨</button>
         </div>
+        <button class="btn" style="width:100%;margin-top:2px;font-size:12px;" onclick="exportReminderICS()" id="btn-rem-ics">
+          📅 加入 iPhone 系統行事曆提醒（鎖屏都會響！）
+        </button>
       </div>
     </div>
   </div>
@@ -2036,6 +2039,48 @@
     function testCurrentReminder() {
       const task = state.tasks.find(t => t.id === editingRemTaskId);
       if (task) fireActivityReminder(task);
+    }
+
+    function exportReminderICS() {
+      const task = state.tasks.find(t => t.id === editingRemTaskId);
+      if (!task) return;
+      const mode = document.getElementById('rem-mode').value;
+      const timeVal = document.getElementById('rem-time').value || '09:00';
+      const hours = parseInt(document.getElementById('rem-hours').value, 10) || 2;
+      const [hh, mm] = timeVal.split(':');
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const ymd = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
+      const startStr = mode === 'daily' ? `${ymd}T${hh}${mm}00` : `${ymd}T${pad(now.getHours())}${pad(now.getMinutes())}00`;
+      const rrule = mode === 'interval' ? `RRULE:FREQ=HOURLY;INTERVAL=${hours};COUNT=200` : `RRULE:FREQ=DAILY;COUNT=50`;
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//DinoProject50//Reminder//EN',
+        'BEGIN:VEVENT',
+        `DTSTART:${startStr}`,
+        'DURATION:PT10M',
+        rrule,
+        `SUMMARY:🦖 ${task.emoji} ${task.title}`,
+        'DESCRIPTION:Project 50 Dino Reminder! Open https://lamtk0215.github.io/DinoProject50/',
+        'BEGIN:VALARM',
+        'TRIGGER:PT0M',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:🦖 ${task.title}`,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `dino-reminder-${task.id}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(state.lang === 'en' ? '📅 Calendar reminder exported! Tap to add to iPhone Calendar.' : '📅 已匯出行事曆提醒！點擊即可加入 iPhone 鎖屏通知');
     }
 
     function checkDueReminders() {
