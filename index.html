@@ -1343,12 +1343,19 @@
           ? `<path d="M66 76 Q71 71 76 76" stroke="${dark}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M84 76 Q89 71 94 76" stroke="${dark}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
           : action === 'eat'
             ? `<path d="M67 74 L74 77 L67 80" stroke="${dark}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M93 74 L86 77 L93 80" stroke="${dark}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
-            : `<circle cx="71" cy="76" r="3.2" fill="${dark}"/><circle cx="89" cy="76" r="3.2" fill="${dark}"/>`;
+            : sleeping
+              ? `<path d="M66 76 Q71 80 76 76" stroke="${dark}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M84 76 Q89 80 94 76" stroke="${dark}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+              : `<circle cx="71" cy="76" r="3.2" fill="${dark}"/><circle cx="89" cy="76" r="3.2" fill="${dark}"/>`;
         const eggMouth = action === 'eat'
           ? `<ellipse cx="80" cy="85" rx="4.5" ry="3.8" fill="#F472B6" stroke="${dark}" stroke-width="1.8"/>`
           : action === 'pet'
             ? `<path d="M74 82 Q80 89 86 82" stroke="${dark}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
             : `<path d="M76 83 Q80 87 84 83" stroke="${dark}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+        const eggNightcap = sleeping
+          ? `<path d="M58 42 Q80 12 108 38 Q84 44 58 42 Z" fill="#818CF8" stroke="${dark}" stroke-width="2.5"/><circle cx="109" cy="36" r="5" fill="#FFF" stroke="${dark}" stroke-width="1.6"/>
+             <text x="114" y="42" font-size="13" font-weight="900" fill="#818CF8" class="zzz-fx">z</text>
+             <text x="123" y="30" font-size="16" font-weight="900" fill="#818CF8" class="zzz-fx" style="animation-delay:0.8s">Z</text>`
+          : '';
         return `<svg viewBox="0 0 160 132" style="width:100%;height:100%;overflow:visible;">
           <ellipse cx="80" cy="116" rx="30" ry="7" fill="#000" opacity="0.14"/>
           <path d="M80 28 C52 28 44 66 46 92 C48 110 62 116 80 116 C98 116 112 110 114 92 C116 66 108 28 80 28 Z" fill="#FFFDF4" stroke="${dark}" stroke-width="3.2"/>
@@ -1357,6 +1364,7 @@
           <ellipse cx="62" cy="82" rx="${action === 'pet' ? 6 : 4.5}" ry="${action === 'pet' ? 3.5 : 2.5}" fill="#FB92B2" opacity="${action === 'pet' ? 0.95 : 0.75}"/>
           <ellipse cx="98" cy="82" rx="${action === 'pet' ? 6 : 4.5}" ry="${action === 'pet' ? 3.5 : 2.5}" fill="#FB92B2" opacity="${action === 'pet' ? 0.95 : 0.75}"/>
           ${eggMouth}
+          ${eggNightcap}
           ${action === 'eat' ? `<polygon points="94,82 96,87 101,87 97,90 98,95 94,92 90,95 91,90 87,87 92,87" fill="#FACC15" stroke="${dark}" stroke-width="1.2"/>` : ''}
         </svg>`;
       }
