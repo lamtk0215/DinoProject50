@@ -1352,7 +1352,14 @@
             ? `<path d="M74 82 Q80 89 86 82" stroke="${dark}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
             : `<path d="M76 83 Q80 87 84 83" stroke="${dark}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
         const eggNightcap = sleeping
-          ? `<path d="M58 42 Q80 12 108 38 Q84 44 58 42 Z" fill="#818CF8" stroke="${dark}" stroke-width="2.5"/><circle cx="109" cy="36" r="5" fill="#FFF" stroke="${dark}" stroke-width="1.6"/>
+          ? `<!-- Cozy Baby Swaddle Wrap (BB 包被) -->
+             <path d="M46 86 C56 96 104 96 114 86 C113 108 98 116 80 116 C62 116 47 108 46 86 Z" fill="#E0E7FF" stroke="${dark}" stroke-width="2.6" stroke-linejoin="round"/>
+             <path d="M48 90 Q80 108 110 92" fill="none" stroke="#A5B4FC" stroke-width="3" stroke-linecap="round"/>
+             <path d="M52 102 Q80 94 108 102" fill="none" stroke="#C7D2FE" stroke-width="2.6" stroke-linecap="round"/>
+             <path d="M58 110 Q80 104 102 110" fill="none" stroke="#A5B4FC" stroke-width="2.4" stroke-linecap="round"/>
+             <circle cx="80" cy="98" r="3.5" fill="#F472B6" stroke="${dark}" stroke-width="1.4"/>
+             <!-- Cute Nightcap + zZz -->
+             <path d="M58 42 Q80 12 108 38 Q84 44 58 42 Z" fill="#818CF8" stroke="${dark}" stroke-width="2.5"/><circle cx="109" cy="36" r="5" fill="#FFF" stroke="${dark}" stroke-width="1.6"/>
              <text x="114" y="42" font-size="13" font-weight="900" fill="#818CF8" class="zzz-fx">z</text>
              <text x="123" y="30" font-size="16" font-weight="900" fill="#818CF8" class="zzz-fx" style="animation-delay:0.8s">Z</text>`
           : '';
